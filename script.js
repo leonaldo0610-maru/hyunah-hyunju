@@ -320,7 +320,7 @@
   const mobileProfileCard = document.getElementById("mobileProfileCard");
   const mobileTabs = document.querySelectorAll(".mobile-tab");
 
-  const mobileMql = window.matchMedia("(max-width: 960px)");
+  const mobileMql = window.matchMedia("(max-width: 1060px)");
   const isMobileViewport = () => mobileMql.matches;
 
   function setHoverState(modelId) {
@@ -331,8 +331,6 @@
 
   panels.forEach((panel) => {
     const modelId = panel.dataset.model;
-    const watermark = panel.querySelector(".watermark-name");
-    const portrait = panel.querySelector(".portrait-wrap");
 
     panel.addEventListener("mouseenter", () => {
       if (isMobileViewport()) return;
@@ -340,26 +338,10 @@
       panel.setAttribute("aria-expanded", "true");
     });
 
-    panel.addEventListener("mousemove", (e) => {
-      if (isMobileViewport()) return;
-      const rect = panel.getBoundingClientRect();
-      const relX = (e.clientX - rect.left) / rect.width - 0.5;
-      const relY = (e.clientY - rect.top) / rect.height - 0.5;
-
-      if (watermark) {
-        watermark.style.transform = `translateX(calc(-50% + ${-relX * 26}px)) translateY(${-relY * 14}px)`;
-      }
-      if (portrait) {
-        portrait.style.transform = `translate3d(${relX * 10}px, ${relY * 6}px, 0)`;
-      }
-    });
-
     panel.addEventListener("mouseleave", () => {
       if (isMobileViewport()) return;
       setHoverState(null);
       panel.setAttribute("aria-expanded", "false");
-      if (watermark) watermark.style.transform = "";
-      if (portrait) portrait.style.transform = "";
     });
 
     panel.addEventListener("focus", () => {
@@ -581,12 +563,40 @@
   let storyIndex = 0;
   let storyTimer = null;
   let storyOpen = false;
+  let storiesPreloaded = false;
   const STORY_DURATION = 4500;
+
+  function preloadStoryImages() {
+    if (storiesPreloaded) return;
+    storiesPreloaded = true;
+    STORY_SLIDES.forEach((slide) => {
+      const img = new Image();
+      img.decoding = "async";
+      img.src = slide.src;
+    });
+  }
 
   function buildStoryBars() {
     storyProgressBars.innerHTML = STORY_SLIDES.map(
       () => '<div class="story-bar-track"><span class="story-bar-fill"></span></div>'
     ).join("");
+  }
+
+  function startStoryMotion(slideIndex) {
+    const tracks = storyProgressBars.querySelectorAll(".story-bar-track");
+    requestAnimationFrame(() => {
+      requestAnimationFrame(() => {
+        if (!storyOpen || storyIndex !== slideIndex) return;
+        storyImg.classList.add("is-kenburns");
+        if (tracks[slideIndex]) {
+          tracks[slideIndex].classList.add("is-running");
+        }
+      });
+    });
+
+    storyTimer = setTimeout(() => {
+      showStorySlide(slideIndex + 1);
+    }, STORY_DURATION);
   }
 
   function showStorySlide(index) {
@@ -618,23 +628,24 @@
       }
     });
 
-    requestAnimationFrame(() => {
-      storyImg.classList.add("is-kenburns");
-      if (tracks[storyIndex]) {
-        tracks[storyIndex].classList.add("is-running");
-      }
-    });
-
-    storyTimer = setTimeout(() => {
-      showStorySlide(storyIndex + 1);
-    }, STORY_DURATION);
+    // 이미지 디코딩 완료 후 켄번즈 줌을 시작해 첫 프레임 끊김 방지
+    if (storyImg.decode) {
+      storyImg
+        .decode()
+        .catch(() => {})
+        .finally(() => startStoryMotion(storyIndex));
+    } else {
+      startStoryMotion(storyIndex);
+    }
   }
 
   function openStory(startIdx = 0) {
+    preloadStoryImages();
     storyOpen = true;
     buildStoryBars();
     storyModal.classList.add("is-open");
     storyModal.setAttribute("aria-hidden", "false");
+    document.body.classList.add("is-modal-open");
     document.body.style.overflow = "hidden";
     showStorySlide(startIdx);
   }
@@ -645,6 +656,7 @@
     storyModal.classList.remove("is-open");
     storyModal.setAttribute("aria-hidden", "true");
     storyShell.classList.remove("is-paused");
+    document.body.classList.remove("is-modal-open");
     document.body.style.overflow = "";
   }
 
@@ -773,12 +785,14 @@
     updateLightboxView();
     lightbox.classList.add("is-open");
     lightbox.setAttribute("aria-hidden", "false");
+    document.body.classList.add("is-modal-open");
     document.body.style.overflow = "hidden";
   }
 
   function closeLightbox() {
     lightbox.classList.remove("is-open");
     lightbox.setAttribute("aria-hidden", "true");
+    document.body.classList.remove("is-modal-open");
     document.body.style.overflow = "";
   }
 
@@ -946,12 +960,24 @@
   const scrollProgress = document.getElementById("scrollProgress");
   if (scrollProgress) {
     let ticking = false;
+    let cachedMaxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+
+    const recomputeMaxScroll = () => {
+      cachedMaxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+    };
+
+    if ("ResizeObserver" in window) {
+      const ro = new ResizeObserver(recomputeMaxScroll);
+      ro.observe(document.body);
+    }
+    window.addEventListener("load", recomputeMaxScroll, { once: true });
+
     const updateProgress = () => {
-      const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
-      const ratio = maxScroll > 0 ? Math.min(1, Math.max(0, window.scrollY / maxScroll)) : 0;
+      const ratio = Math.min(1, Math.max(0, window.scrollY / cachedMaxScroll));
       scrollProgress.style.transform = `scaleX(${ratio})`;
       ticking = false;
     };
+
     window.addEventListener(
       "scroll",
       () => {
