@@ -208,7 +208,8 @@
   const mobileProfileCard = document.getElementById("mobileProfileCard");
   const mobileTabs = document.querySelectorAll(".mobile-tab");
 
-  const isMobileViewport = () => window.matchMedia("(max-width: 960px)").matches;
+  const mobileMql = window.matchMedia("(max-width: 960px)");
+  const isMobileViewport = () => mobileMql.matches;
 
   function setHoverState(modelId) {
     twinStage.classList.remove("hover-hyunah", "hover-hyunju");
@@ -289,15 +290,19 @@
     });
   });
 
-  function renderMobileProfileCard(modelId) {
+  function renderMobileProfileCard(modelId, animate = true) {
     const model = MODELS[modelId];
     const t = TRANSLATIONS[currentLang];
     const mainName = modelId === "hyunah" ? t.hyunahNameMain : t.hyunjuNameMain;
     const btnClass = modelId === "hyunah" ? "btn-hyunah" : "btn-hyunju";
 
     mobileProfileCard.className = `mobile-profile-card theme-${modelId}`;
-    // 애니메이션 재실행 트릭
-    void mobileProfileCard.offsetWidth;
+    if (animate) {
+      mobileProfileCard.style.animation = "none";
+      requestAnimationFrame(() => {
+        mobileProfileCard.style.animation = "";
+      });
+    }
 
     mobileProfileCard.innerHTML = `
       <div class="profile-card-accent"></div>
@@ -345,7 +350,7 @@
     `;
   }
 
-  function selectMobileModel(modelId) {
+  function selectMobileModel(modelId, animate = true) {
     activeMobileModel = modelId;
     setHoverState(modelId);
 
@@ -358,26 +363,49 @@
       tab.setAttribute("aria-selected", String(isSelected));
     });
 
-    renderMobileProfileCard(modelId);
+    renderMobileProfileCard(modelId, animate);
   }
 
   mobileTabs.forEach((tab) => {
-    tab.addEventListener("click", () => selectMobileModel(tab.dataset.target));
+    tab.addEventListener("click", () => selectMobileModel(tab.dataset.target, true));
   });
 
   // 초기 모바일 카드 렌더링
-  selectMobileModel("hyunah");
+  selectMobileModel("hyunah", false);
   if (!isMobileViewport()) {
     setHoverState(null);
+    panelHyunah.classList.remove("mobile-selected");
+    panelHyunju.classList.remove("mobile-selected");
   }
 
-  window.addEventListener("resize", () => {
-    if (!isMobileViewport()) {
+  // 모바일 스크롤 시 주소창 높이 변화로 발생하는 window resize 무시,
+  // 오직 데스크톱 <-> 모바일 브레이크포인트(960px) 전환 시에만 레이아웃 동기화
+  const handleBreakpointChange = (e) => {
+    if (!e.matches) {
       setHoverState(null);
       panelHyunah.classList.remove("mobile-selected");
       panelHyunju.classList.remove("mobile-selected");
     } else {
-      selectMobileModel(activeMobileModel);
+      selectMobileModel(activeMobileModel, false);
+    }
+  };
+
+  if (mobileMql.addEventListener) {
+    mobileMql.addEventListener("change", handleBreakpointChange);
+  } else {
+    mobileMql.addListener(handleBreakpointChange);
+  }
+
+  // 앵커 링크 클릭 시에만 부드러운 스크롤 적용 (동적 링크 포함, 터치 스크롤 간섭 방지)
+  document.addEventListener("click", (e) => {
+    const anchor = e.target.closest('a[href^="#"]');
+    if (!anchor) return;
+    const id = anchor.getAttribute("href");
+    if (!id || id === "#") return;
+    const target = document.querySelector(id);
+    if (target) {
+      e.preventDefault();
+      target.scrollIntoView({ behavior: "smooth", block: "start" });
     }
   });
 
