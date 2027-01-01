@@ -990,4 +990,45 @@
     );
     updateProgress();
   }
+
+  /* ------------------------------------------------------------------------
+     9. 호버에도 절대 멈추지 않는 정밀 60/120fps 에디토리얼 마키 (rAF + 캐시 폭)
+  ------------------------------------------------------------------------- */
+  const marqueeTrack = document.querySelector(".marquee-track");
+  const marqueeGroup = marqueeTrack ? marqueeTrack.querySelector(".marquee-group") : null;
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  if (marqueeTrack && marqueeGroup && !reducedMotion) {
+    // 대형 4K 모니터에서도 빈 여백이 생기지 않도록 그룹 복사본을 넉넉히 확보
+    while (marqueeTrack.children.length < 4) {
+      marqueeTrack.appendChild(marqueeGroup.cloneNode(true));
+    }
+
+    let groupWidth = marqueeGroup.offsetWidth || 1000;
+    let offset = 0;
+    let lastTime = 0;
+    const SPEED_PX_PER_SEC = 58;
+
+    const measureMarquee = () => {
+      const w = marqueeGroup.offsetWidth;
+      if (w > 0) groupWidth = w;
+    };
+
+    if ("ResizeObserver" in window) {
+      new ResizeObserver(measureMarquee).observe(marqueeGroup);
+    }
+    window.addEventListener("load", measureMarquee, { once: true });
+
+    const tickMarquee = (now) => {
+      if (lastTime && !document.hidden && !document.body.classList.contains("is-modal-open")) {
+        const dt = Math.min((now - lastTime) / 1000, 0.05);
+        offset = (offset + SPEED_PX_PER_SEC * dt) % groupWidth;
+        marqueeTrack.style.transform = `translate3d(${-offset.toFixed(2)}px, 0, 0)`;
+      }
+      lastTime = now;
+      requestAnimationFrame(tickMarquee);
+    };
+
+    requestAnimationFrame(tickMarquee);
+  }
 })();

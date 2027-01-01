@@ -371,7 +371,7 @@ body.is-modal-open .pulse-dot::after {
   display: none;
 }
 
-/* Split Stage Container — 데스크톱에서 더 넓고 시원하게, 호버 시 모델과 프로필이 나란히 배치 */
+/* Split Stage Container — 데스크톱 100% GPU transform 전용(레이아웃 리플로우 제로!) */
 .twin-stage {
   position: relative;
   width: min(1480px, 100%);
@@ -379,10 +379,11 @@ body.is-modal-open .pulse-dot::after {
   display: flex;
   border-radius: 28px;
   overflow: hidden;
-  background: #ececef;
+  background: #efeff0;
   box-shadow: 0 30px 80px -25px rgba(24, 28, 42, 0.16);
   border: 1px solid rgba(255, 255, 255, 0.95);
   animation: heroStageIn 0.78s var(--ease-expo) 0.06s both;
+  container-type: inline-size;
 }
 
 .model-panel {
@@ -392,7 +393,6 @@ body.is-modal-open .pulse-dot::after {
   overflow: hidden;
   cursor: pointer;
   outline: none;
-  transition: flex 0.65s var(--ease-expo), opacity 0.4s ease;
   isolation: isolate;
 }
 
@@ -421,25 +421,6 @@ body.is-modal-open .pulse-dot::after {
   color: var(--hyunju-accent);
 }
 
-/* 데스크톱 호버 시 확장 비율을 크게 키워(약 74% : 26%) 사진과 프로필이 절대 겹치지 않게 나란히 배치 */
-.twin-stage.hover-hyunah .panel-hyunah {
-  flex: 2.5 1 74%;
-}
-
-.twin-stage.hover-hyunah .panel-hyunju {
-  flex: 0.85 1 26%;
-  opacity: 0.72;
-}
-
-.twin-stage.hover-hyunju .panel-hyunju {
-  flex: 2.5 1 74%;
-}
-
-.twin-stage.hover-hyunju .panel-hyunah {
-  flex: 0.85 1 26%;
-  opacity: 0.72;
-}
-
 .panel-backdrop {
   position: absolute;
   inset: 0;
@@ -448,28 +429,28 @@ body.is-modal-open .pulse-dot::after {
 
 /* 실제 스튜디오 사진 sRGB 배경색(#efeff0 / #ededed)과 픽셀 단위로 이어지는 심리스 톤 */
 .panel-hyunah .panel-backdrop {
-  background: linear-gradient(180deg, #efeff0 0%, #f1f1f2 65%, #edf2f6 100%);
+  background: linear-gradient(180deg, #efeff0 0%, #f0f0f1 68%, #ebf1f5 100%);
 }
 
 .panel-hyunju .panel-backdrop {
-  background: linear-gradient(180deg, #ededed 0%, #efefF0 65%, #f5eef1 100%);
+  background: linear-gradient(180deg, #ededed 0%, #eeeeef 68%, #f4edf0 100%);
 }
 
 .watermark-name {
   position: absolute;
-  top: 6%;
+  top: 7%;
   left: 50%;
   transform: translate3d(-50%, 0, 0);
   font-family: "Cormorant Garamond", serif;
-  font-size: clamp(3.6rem, 6.6vw, 6.8rem);
+  font-size: clamp(3.2rem, 5.4vw, 5.6rem);
   font-weight: 700;
   letter-spacing: 0.14em;
   line-height: 1;
   white-space: nowrap;
   pointer-events: none;
   z-index: 1;
-  opacity: 0.08;
-  transition: transform 0.65s var(--ease-expo), opacity 0.45s ease;
+  opacity: 0.09;
+  transition: transform 0.6s var(--ease-expo), opacity 0.45s ease;
 }
 
 .panel-hyunah .watermark-name {
@@ -478,12 +459,6 @@ body.is-modal-open .pulse-dot::after {
 
 .panel-hyunju .watermark-name {
   color: var(--hyunju-accent);
-}
-
-.model-panel:hover .watermark-name,
-.model-panel.is-active .watermark-name {
-  opacity: 0.15;
-  transform: translate3d(-50%, -6px, 0) scale(1.05);
 }
 
 .panel-glow {
@@ -496,7 +471,7 @@ body.is-modal-open .pulse-dot::after {
   opacity: 0;
   pointer-events: none;
   z-index: 1;
-  transition: opacity 0.55s var(--ease-expo), transform 0.65s var(--ease-expo);
+  transition: opacity 0.55s var(--ease-expo), transform 0.6s var(--ease-expo);
 }
 
 .panel-hyunah .panel-glow {
@@ -507,12 +482,6 @@ body.is-modal-open .pulse-dot::after {
   background: radial-gradient(circle, var(--hyunju-glow) 0%, rgba(232, 110, 156, 0) 68%);
 }
 
-.model-panel:hover .panel-glow,
-.model-panel.is-active .panel-glow {
-  opacity: 0.9;
-  transform: translate3d(-50%, 0, 0) scale(1.02);
-}
-
 .portrait-wrap {
   position: relative;
   width: 100%;
@@ -521,8 +490,7 @@ body.is-modal-open .pulse-dot::after {
   display: flex;
   align-items: flex-end;
   justify-content: center;
-  transition: transform 0.68s var(--ease-expo);
-  will-change: transform;
+  transition: transform 0.6s var(--ease-expo);
 }
 
 .portrait-img {
@@ -531,30 +499,8 @@ body.is-modal-open .pulse-dot::after {
   max-width: none;
   object-fit: contain;
   object-position: center bottom;
-  -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 5%, #000 95%, transparent 100%);
-  mask-image: linear-gradient(to right, transparent 0%, #000 5%, #000 95%, transparent 100%);
-  transition: transform 0.68s var(--ease-expo);
-}
-
-/* 데스크톱 호버 시 모델이 바깥쪽 영역으로 부드럽게 이동 -> 안쪽 여백에 프로필 카드가 겹침 없이 펼쳐짐 */
-@media (min-width: 1061px) {
-  .panel-hyunah:hover .portrait-wrap,
-  .panel-hyunah:focus-within .portrait-wrap,
-  .panel-hyunah.is-active .portrait-wrap {
-    transform: translate3d(-23%, 0, 0) scale(1.03);
-  }
-
-  .panel-hyunju:hover .portrait-wrap,
-  .panel-hyunju:focus-within .portrait-wrap,
-  .panel-hyunju.is-active .portrait-wrap {
-    transform: translate3d(23%, 0, 0) scale(1.03);
-  }
-
-  /* 좁아진 반대편 패널에서는 얼굴이 중앙에 잘 보이도록 보정 */
-  .twin-stage.hover-hyunah .panel-hyunju .portrait-img,
-  .twin-stage.hover-hyunju .panel-hyunah .portrait-img {
-    transform: scale(0.95);
-  }
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
 }
 
 .model-panel::after {
@@ -562,18 +508,10 @@ body.is-modal-open .pulse-dot::after {
   position: absolute;
   inset: auto 0 0 0;
   height: 28%;
-  background: linear-gradient(to top, rgba(20, 24, 34, 0.48) 0%, rgba(20, 24, 34, 0.1) 55%, rgba(20, 24, 34, 0) 100%);
+  background: linear-gradient(to top, rgba(20, 24, 34, 0.56) 0%, rgba(20, 24, 34, 0.14) 55%, rgba(20, 24, 34, 0) 100%);
   z-index: 3;
   pointer-events: none;
   transition: opacity 0.4s ease;
-}
-
-@media (min-width: 1061px) {
-  .model-panel:hover::after,
-  .model-panel:focus-within::after,
-  .model-panel.is-active::after {
-    opacity: 0;
-  }
 }
 
 .resting-tag {
@@ -600,7 +538,8 @@ body.is-modal-open .pulse-dot::after {
   font-size: 0.7rem;
   font-weight: 600;
   letter-spacing: 0.18em;
-  opacity: 0.85;
+  opacity: 0.92;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.32);
   margin-bottom: 4px;
 }
 
@@ -610,13 +549,14 @@ body.is-modal-open .pulse-dot::after {
   font-weight: 700;
   letter-spacing: 0.06em;
   line-height: 1.05;
-  text-shadow: 0 4px 20px rgba(0, 0, 0, 0.28);
+  text-shadow: 0 4px 20px rgba(0, 0, 0, 0.32);
 }
 
 .tag-name-local {
   font-size: 0.92rem;
   font-weight: 400;
-  opacity: 0.92;
+  opacity: 0.95;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.3);
   margin-top: 3px;
 }
 
@@ -629,59 +569,248 @@ body.is-modal-open .pulse-dot::after {
   border-radius: var(--radius-pill);
   font-size: 0.78rem;
   font-weight: 500;
-  background: rgba(20, 22, 29, 0.46);
-  border: 1px solid rgba(255, 255, 255, 0.42);
-}
-
-@media (min-width: 1061px) {
-  .model-panel:hover .resting-tag,
-  .model-panel:focus-within .resting-tag,
-  .model-panel.is-active .resting-tag {
-    opacity: 0;
-    transform: translate3d(0, 14px, 0);
-    pointer-events: none;
-  }
+  background: rgba(20, 22, 29, 0.5);
+  border: 1px solid rgba(255, 255, 255, 0.45);
 }
 
 /* ==========================================================================
-   Dynamic Editorial Profile Card — 사진 옆 빈 스튜디오 공간에 세로 중앙 배치 (겹침 제로!)
+   DESKTOP (>=1061px) 100% GPU-Composited Zero-Reflow Split Stage
+   flex/width 변경 없음! 모든 패널·디바이더·사진·프로필이 순수 translate3d로만 이동
    ========================================================================== */
 .desktop-profile-card {
   position: absolute;
   top: 50%;
-  width: min(390px, 42%);
+  width: 380px;
   z-index: 6;
-  background: rgba(255, 255, 255, 0.96);
+  background: #ffffff;
   border-radius: 24px;
-  border: 1px solid rgba(255, 255, 255, 0.98);
-  box-shadow: 0 28px 65px -18px rgba(18, 22, 34, 0.18);
+  border: 1px solid rgba(24, 25, 29, 0.06);
+  box-shadow: 0 26px 60px -18px rgba(18, 22, 34, 0.18);
   padding: 24px 26px 22px;
   overflow: hidden;
 
   opacity: 0;
-  visibility: hidden;
   pointer-events: none;
-  transition: opacity 0.4s var(--ease-expo), transform 0.58s var(--ease-expo), visibility 0.4s ease;
+  will-change: transform, opacity;
+  transition: opacity 0.42s var(--ease-expo), transform 0.56s var(--ease-expo);
 }
 
 .panel-hyunah .desktop-profile-card {
   right: 36px;
-  transform: translate3d(28px, -50%, 0) scale(0.96);
+  transform: translate3d(26px, -50%, 0) scale(0.96);
 }
 
 .panel-hyunju .desktop-profile-card {
   left: 36px;
-  transform: translate3d(-28px, -50%, 0) scale(0.96);
+  transform: translate3d(-26px, -50%, 0) scale(0.96);
 }
 
 @media (min-width: 1061px) {
-  .model-panel:hover .desktop-profile-card,
-  .model-panel:focus-within .desktop-profile-card,
-  .model-panel.is-active .desktop-profile-card {
+  .twin-stage {
+    display: block;
+  }
+
+  .model-panel {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 74cqw;
+    flex: none;
+    will-change: transform, opacity;
+    transition: transform 0.58s var(--ease-expo), opacity 0.45s ease;
+  }
+
+  .panel-hyunah {
+    left: 0;
+    transform: translate3d(-24cqw, 0, 0);
+  }
+
+  .panel-hyunju {
+    right: 0;
+    transform: translate3d(24cqw, 0, 0);
+  }
+
+  /* 중앙 디바이더도 정확히 같은 커브·거리로 순수 GPU 이동 */
+  .stage-divider {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 50%;
+    margin-left: -1px;
+    will-change: transform;
+    transition: transform 0.58s var(--ease-expo);
+  }
+
+  /* 각 패널 내 포트레이트: 고정 50cqw 래퍼를 GPU translate3d로만 이동 */
+  .panel-hyunah .portrait-wrap {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    width: 50cqw;
+    transform: translate3d(24cqw, 0, 0);
+    will-change: transform;
+    transition: transform 0.58s var(--ease-expo);
+  }
+
+  .panel-hyunju .portrait-wrap {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    right: 0;
+    width: 50cqw;
+    transform: translate3d(-24cqw, 0, 0);
+    will-change: transform;
+    transition: transform 0.58s var(--ease-expo);
+  }
+
+  /* 코너 배지와 네임 태그는 휴지 상태에서 스테이지 바깥 여백에 정확히 정렬 */
+  .chip-hyunah {
+    transform: translate3d(24cqw, 0, 0);
+    transition: transform 0.58s var(--ease-expo);
+  }
+
+  .chip-hyunju {
+    transform: translate3d(-24cqw, 0, 0);
+    transition: transform 0.58s var(--ease-expo);
+  }
+
+  .panel-hyunah .resting-tag {
+    left: calc(24cqw + 30px);
+  }
+
+  .panel-hyunju .resting-tag {
+    right: calc(24cqw + 30px);
+  }
+
+  /* 워터마크가 모델 얼굴에 가리지 않고 프로필 카드 위 빈 공간에 온전히 보이도록 배치 */
+  .panel-hyunah .watermark-name {
+    left: auto;
+    right: 38px;
+    transform: translate3d(0, 0, 0);
+  }
+
+  .panel-hyunju .watermark-name {
+    left: 38px;
+    transform: translate3d(0, 0, 0);
+  }
+
+  /* ---- HOVER / ACTIVE: LEFT MODEL (HYUNAH) ---- */
+  .twin-stage.hover-hyunah .panel-hyunah {
+    transform: translate3d(0, 0, 0);
+    z-index: 4;
+  }
+
+  .twin-stage.hover-hyunah .panel-hyunah .portrait-wrap {
+    transform: translate3d(-4cqw, 0, 0) scale(1.03);
+  }
+
+  .twin-stage.hover-hyunah .chip-hyunah {
+    transform: translate3d(0, 0, 0);
+  }
+
+  .twin-stage.hover-hyunah .panel-hyunah .watermark-name {
+    opacity: 0.16;
+    transform: translate3d(0, -4px, 0);
+  }
+
+  .twin-stage.hover-hyunah .panel-hyunah .panel-glow {
+    opacity: 0.9;
+    transform: translate3d(-50%, 0, 0) scale(1.02);
+  }
+
+  .twin-stage.hover-hyunah .panel-hyunah::after {
+    opacity: 0;
+  }
+
+  .twin-stage.hover-hyunah .panel-hyunah .resting-tag {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0);
+    pointer-events: none;
+  }
+
+  .twin-stage.hover-hyunah .panel-hyunah .desktop-profile-card {
     opacity: 1;
-    visibility: visible;
     pointer-events: auto;
     transform: translate3d(0, -50%, 0) scale(1);
+    transition-delay: 0.06s;
+  }
+
+  .twin-stage.hover-hyunah .panel-hyunju {
+    transform: translate3d(48cqw, 0, 0);
+    opacity: 0.76;
+    z-index: 2;
+  }
+
+  .twin-stage.hover-hyunah .panel-hyunju .portrait-wrap {
+    transform: translate3d(-37cqw, 0, 0) scale(0.94);
+  }
+
+  .twin-stage.hover-hyunah .chip-hyunju {
+    transform: translate3d(-48cqw, 0, 0);
+  }
+
+  .twin-stage.hover-hyunah .stage-divider {
+    transform: translate3d(24cqw, 0, 0);
+  }
+
+  /* ---- HOVER / ACTIVE: RIGHT MODEL (HYUNJU) ---- */
+  .twin-stage.hover-hyunju .panel-hyunju {
+    transform: translate3d(0, 0, 0);
+    z-index: 4;
+  }
+
+  .twin-stage.hover-hyunju .panel-hyunju .portrait-wrap {
+    transform: translate3d(4cqw, 0, 0) scale(1.03);
+  }
+
+  .twin-stage.hover-hyunju .chip-hyunju {
+    transform: translate3d(0, 0, 0);
+  }
+
+  .twin-stage.hover-hyunju .panel-hyunju .watermark-name {
+    opacity: 0.16;
+    transform: translate3d(0, -4px, 0);
+  }
+
+  .twin-stage.hover-hyunju .panel-hyunju .panel-glow {
+    opacity: 0.9;
+    transform: translate3d(-50%, 0, 0) scale(1.02);
+  }
+
+  .twin-stage.hover-hyunju .panel-hyunju::after {
+    opacity: 0;
+  }
+
+  .twin-stage.hover-hyunju .panel-hyunju .resting-tag {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0);
+    pointer-events: none;
+  }
+
+  .twin-stage.hover-hyunju .panel-hyunju .desktop-profile-card {
+    opacity: 1;
+    pointer-events: auto;
+    transform: translate3d(0, -50%, 0) scale(1);
+    transition-delay: 0.06s;
+  }
+
+  .twin-stage.hover-hyunju .panel-hyunah {
+    transform: translate3d(-48cqw, 0, 0);
+    opacity: 0.76;
+    z-index: 2;
+  }
+
+  .twin-stage.hover-hyunju .panel-hyunah .portrait-wrap {
+    transform: translate3d(37cqw, 0, 0) scale(0.94);
+  }
+
+  .twin-stage.hover-hyunju .chip-hyunah {
+    transform: translate3d(48cqw, 0, 0);
+  }
+
+  .twin-stage.hover-hyunju .stage-divider {
+    transform: translate3d(-24cqw, 0, 0);
   }
 }
 
@@ -787,18 +916,17 @@ body.is-modal-open .pulse-dot::after {
 @media (min-width: 1061px) {
   .desktop-profile-card .stat-item {
     opacity: 0;
-    transform: translate3d(0, 10px, 0);
+    transform: translate3d(0, 8px, 0);
   }
-  .model-panel:hover .desktop-profile-card .stat-item,
-  .model-panel:focus-within .desktop-profile-card .stat-item,
-  .model-panel.is-active .desktop-profile-card .stat-item {
+  .twin-stage.hover-hyunah .panel-hyunah .desktop-profile-card .stat-item,
+  .twin-stage.hover-hyunju .panel-hyunju .desktop-profile-card .stat-item {
     opacity: 1;
     transform: translate3d(0, 0, 0);
   }
-  .desktop-profile-card .stat-item:nth-child(1) { transition-delay: 0.06s; }
-  .desktop-profile-card .stat-item:nth-child(2) { transition-delay: 0.11s; }
-  .desktop-profile-card .stat-item:nth-child(3) { transition-delay: 0.16s; }
-  .desktop-profile-card .stat-item:nth-child(4) { transition-delay: 0.21s; }
+  .desktop-profile-card .stat-item:nth-child(1) { transition-delay: 0.10s; }
+  .desktop-profile-card .stat-item:nth-child(2) { transition-delay: 0.14s; }
+  .desktop-profile-card .stat-item:nth-child(3) { transition-delay: 0.18s; }
+  .desktop-profile-card .stat-item:nth-child(4) { transition-delay: 0.22s; }
 }
 
 .stat-item dt {
@@ -1050,15 +1178,28 @@ body.is-modal-open .pulse-dot::after {
   align-items: center;
   gap: 7px;
   width: 74px;
+  transform: translate3d(0, 0, 0);
   transition: transform 0.25s var(--ease-expo);
 }
 
 .story-item:hover {
-  transform: translateY(-3px);
+  transform: translate3d(0, -3px, 0);
 }
 
 .story-item:active {
-  transform: scale(0.93);
+  transform: translate3d(0, 0, 0) scale(0.93);
+}
+
+@media (min-width: 1061px) {
+  .story-strip {
+    overflow: visible;
+    scroll-snap-type: none;
+    justify-content: center;
+    gap: 24px;
+  }
+  .stories-header {
+    text-align: center;
+  }
 }
 
 .story-ring {
@@ -1116,21 +1257,21 @@ body.is-modal-open .pulse-dot::after {
 }
 
 /* ==========================================================================
-   Editorial Infinite Marquee Ribbon (GPU 60fps)
+   Editorial Infinite Marquee Ribbon (rAF 정밀 구동 — 호버해도 절대 멈추지 않음)
    ========================================================================== */
 .editorial-marquee {
+  position: relative;
   width: 100%;
   overflow: hidden;
   padding: 14px 0;
   background: var(--bg-dark);
-  color: rgba(255, 255, 255, 0.9);
-  contain: layout paint;
+  color: rgba(255, 255, 255, 0.92);
+  isolation: isolate;
 }
 
 .marquee-track {
   display: flex;
   width: max-content;
-  animation: marqueeGlide 24s linear infinite;
   will-change: transform;
   backface-visibility: hidden;
   -webkit-backface-visibility: hidden;
@@ -1149,20 +1290,12 @@ body.is-modal-open .pulse-dot::after {
 }
 
 .marquee-star {
-  background: linear-gradient(135deg, #5cc2f2, #f58cb4);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+  color: #6bc8f5;
   font-size: 0.85rem;
 }
 
-@keyframes marqueeGlide {
-  from {
-    transform: translate3d(0, 0, 0);
-  }
-  to {
-    transform: translate3d(-50%, 0, 0);
-  }
+.marquee-group .marquee-star:nth-of-type(4n) {
+  color: #f48cb4;
 }
 
 /* ==========================================================================
@@ -2189,7 +2322,7 @@ body.is-modal-open .pulse-dot::after {
 
 @media (max-width: 1260px) and (min-width: 1061px) {
   .desktop-profile-card {
-    width: min(350px, 43%);
+    width: 340px;
     padding: 18px 20px 16px;
   }
   .panel-hyunah .desktop-profile-card {
