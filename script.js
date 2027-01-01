@@ -17,7 +17,7 @@
       navContact: "섭외 문의",
       heroBadge: "KIDS-TOKEI 공인 쌍둥이 모델",
       heroHintDesktop: "각 모델 위에 마우스를 올리면 상세 프로필이 동적으로 나타납니다",
-      heroHintMobile: "각 모델 사진을 터치하여 상세 프로필을 확인해보세요",
+      heroHintMobile: "사진을 터치하거나 좌우로 스와이프해 프로필을 확인해보세요",
       viewProfile: "프로필 보기",
       certBadge: "KIDS-TOKEI 공인 모델",
       hyunahNameMain: "이현아",
@@ -70,7 +70,7 @@
       navContact: "お問い合わせ",
       heroBadge: "キッズ時計 認定双子モデル",
       heroHintDesktop: "モデルにカーソルを合わせるとプロフィールが表示されます",
-      heroHintMobile: "モデルをタップするとプロフィールが表示されます",
+      heroHintMobile: "写真をタップまたは左右スワイプでプロフィール切替",
       viewProfile: "プロフィール",
       certBadge: "キッズ時計認定モデル",
       hyunahNameMain: "イ ヒョンア",
@@ -123,7 +123,7 @@
       navContact: "Contact",
       heroBadge: "KIDS-TOKEI CERTIFIED TWIN MODELS",
       heroHintDesktop: "Hover over either model to dynamically reveal her profile",
-      heroHintMobile: "Tap either model to reveal her profile details",
+      heroHintMobile: "Tap or swipe left/right to explore each profile",
       viewProfile: "View Profile",
       certBadge: "KIDS-TOKEI Certified",
       hyunahNameMain: "Hyunah Lee",
@@ -205,6 +205,8 @@
   const panelHyunah = document.getElementById("panel-hyunah");
   const panelHyunju = document.getElementById("panel-hyunju");
   const panels = [panelHyunah, panelHyunju];
+  const mobileProfileStage = document.getElementById("mobileProfileStage");
+  const mobileTabsContainer = document.getElementById("mobileTabs");
   const mobileProfileCard = document.getElementById("mobileProfileCard");
   const mobileTabs = document.querySelectorAll(".mobile-tab");
 
@@ -298,9 +300,8 @@
 
     mobileProfileCard.className = `mobile-profile-card theme-${modelId}`;
     if (animate) {
-      mobileProfileCard.style.animation = "none";
       requestAnimationFrame(() => {
-        mobileProfileCard.style.animation = "";
+        mobileProfileCard.classList.add("is-entering");
       });
     }
 
@@ -357,6 +358,19 @@
     panelHyunah.classList.toggle("mobile-selected", modelId === "hyunah");
     panelHyunju.classList.toggle("mobile-selected", modelId === "hyunju");
 
+    if (mobileTabsContainer) {
+      mobileTabsContainer.classList.toggle("is-hyunju", modelId === "hyunju");
+    }
+
+    // 선택 시 해당 모델 사진 위로 은은한 빛(Sheen) 스윕 재생
+    if (animate) {
+      const targetPanel = modelId === "hyunah" ? panelHyunah : panelHyunju;
+      panels.forEach((p) => p.classList.remove("is-shimmer"));
+      requestAnimationFrame(() => {
+        targetPanel.classList.add("is-shimmer");
+      });
+    }
+
     mobileTabs.forEach((tab) => {
       const isSelected = tab.dataset.target === modelId;
       tab.classList.toggle("is-active", isSelected);
@@ -368,6 +382,38 @@
 
   mobileTabs.forEach((tab) => {
     tab.addEventListener("click", () => selectMobileModel(tab.dataset.target, true));
+  });
+
+  // 모바일 좌우 스와이프로 이현아 <-> 이현주 프로필 자연스럽게 전환 (수직 스크롤 방해 없음)
+  [twinStage, mobileProfileStage].forEach((zone) => {
+    if (!zone) return;
+    let startX = 0;
+    let startY = 0;
+    zone.addEventListener(
+      "touchstart",
+      (e) => {
+        if (!isMobileViewport() || e.touches.length !== 1) return;
+        startX = e.touches[0].clientX;
+        startY = e.touches[0].clientY;
+      },
+      { passive: true }
+    );
+    zone.addEventListener(
+      "touchend",
+      (e) => {
+        if (!isMobileViewport() || e.changedTouches.length !== 1) return;
+        const dx = e.changedTouches[0].clientX - startX;
+        const dy = e.changedTouches[0].clientY - startY;
+        if (Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy) * 1.4) {
+          if (dx < 0 && activeMobileModel !== "hyunju") {
+            selectMobileModel("hyunju", true);
+          } else if (dx > 0 && activeMobileModel !== "hyunah") {
+            selectMobileModel("hyunah", true);
+          }
+        }
+      },
+      { passive: true }
+    );
   });
 
   // 초기 모바일 카드 렌더링
@@ -449,11 +495,16 @@
       filterBtns.forEach((b) => b.classList.remove("is-active"));
       btn.classList.add("is-active");
 
+      let visibleIdx = 0;
       galleryItems.forEach((item) => {
         const match = filter === "all" || item.dataset.category === filter;
         item.classList.toggle("is-hidden", !match);
+        item.classList.remove("is-pop");
         if (match) {
           item.classList.add("is-visible");
+          item.style.animationDelay = `${Math.min(visibleIdx * 45, 280)}ms`;
+          visibleIdx += 1;
+          requestAnimationFrame(() => item.classList.add("is-pop"));
         }
       });
     });
@@ -645,5 +696,29 @@
     revealEls.forEach((el) => observer.observe(el));
   } else {
     revealEls.forEach((el) => el.classList.add("is-visible"));
+  }
+  /* ------------------------------------------------------------------------
+     8. 상단 그라데이션 스크롤 진행 바 (rAF + passive + GPU scaleX 전용)
+  ------------------------------------------------------------------------- */
+  const scrollProgress = document.getElementById("scrollProgress");
+  if (scrollProgress) {
+    let ticking = false;
+    const updateProgress = () => {
+      const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+      const ratio = maxScroll > 0 ? Math.min(1, Math.max(0, window.scrollY / maxScroll)) : 0;
+      scrollProgress.style.transform = `scaleX(${ratio})`;
+      ticking = false;
+    };
+    window.addEventListener(
+      "scroll",
+      () => {
+        if (!ticking) {
+          ticking = true;
+          requestAnimationFrame(updateProgress);
+        }
+      },
+      { passive: true }
+    );
+    updateProgress();
   }
 })();

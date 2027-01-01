@@ -134,6 +134,20 @@ button {
   border-bottom: 1px solid var(--border-subtle);
 }
 
+/* 헤더 하단 그라데이션 스크롤 진행 바 (GPU transform 전용) */
+.scroll-progress {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 2.5px;
+  background: linear-gradient(90deg, var(--hyunah-accent), #8b7ce8, var(--hyunju-accent));
+  transform: scaleX(0);
+  transform-origin: left center;
+  pointer-events: none;
+  will-change: transform;
+}
+
 .header-inner {
   width: min(1360px, calc(100% - 36px));
   height: 100%;
@@ -251,6 +265,29 @@ button {
   gap: 12px;
   margin-bottom: 14px;
   padding-inline: 6px;
+  animation: heroFadeDown 0.65s var(--ease-expo) both;
+}
+
+@keyframes heroFadeDown {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes heroStageIn {
+  from {
+    opacity: 0;
+    transform: translateY(16px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
 }
 
 .eyebrow-badge {
@@ -316,6 +353,7 @@ button {
   background: #f3f3f3;
   box-shadow: 0 30px 80px -25px rgba(24, 28, 42, 0.16);
   border: 1px solid rgba(255, 255, 255, 0.9);
+  animation: heroStageIn 0.8s var(--ease-expo) 0.08s both;
 }
 
 .model-panel {
@@ -823,6 +861,17 @@ button {
   color: var(--text-primary);
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
   border: 1px solid rgba(255, 255, 255, 0.95);
+  transition: transform 0.55s var(--ease-expo), color 0.35s ease;
+}
+
+.twin-stage.hover-hyunah .divider-emblem {
+  transform: rotate(-14deg) scale(1.08);
+  color: var(--hyunah-accent);
+}
+
+.twin-stage.hover-hyunju .divider-emblem {
+  transform: rotate(14deg) scale(1.08);
+  color: var(--hyunju-accent);
 }
 
 /* Mobile Profile Stage (Hidden on Desktop) */
@@ -865,6 +914,56 @@ button {
 }
 
 /* ==========================================================================
+   Editorial Infinite Marquee Ribbon (GPU 60fps)
+   ========================================================================== */
+.editorial-marquee {
+  width: 100%;
+  overflow: hidden;
+  padding: 15px 0;
+  background: rgba(255, 255, 255, 0.78);
+  border-top: 1px solid var(--border-subtle);
+  border-bottom: 1px solid var(--border-subtle);
+  contain: layout paint;
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marqueeGlide 28s linear infinite;
+  will-change: transform;
+}
+
+.marquee-group {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  padding-right: 22px;
+  font-family: "Outfit", sans-serif;
+  font-size: 0.74rem;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  color: var(--text-secondary);
+  white-space: nowrap;
+}
+
+.marquee-star {
+  background: linear-gradient(135deg, var(--hyunah-accent), var(--hyunju-accent));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  font-size: 0.8rem;
+}
+
+@keyframes marqueeGlide {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+/* ==========================================================================
    Common Sections
    ========================================================================== */
 .section {
@@ -899,16 +998,16 @@ button {
   font-size: 0.96rem;
 }
 
-/* Scroll Reveal Animation */
+/* Scroll Reveal Animation (부드러운 스케일 + 업 리빌) */
 .reveal {
   opacity: 0;
-  transform: translateY(26px);
-  transition: opacity 0.75s var(--ease-expo), transform 0.75s var(--ease-expo);
+  transform: translate3d(0, 24px, 0) scale(0.97);
+  transition: opacity 0.7s var(--ease-expo), transform 0.75s var(--ease-expo);
 }
 
 .reveal.is-visible {
   opacity: 1;
-  transform: translateY(0);
+  transform: translate3d(0, 0, 0) scale(1);
 }
 
 /* ==========================================================================
@@ -931,11 +1030,26 @@ button {
   box-shadow: 0 32px 70px -24px rgba(24, 28, 42, 0.25);
   border: 6px solid #ffffff;
   transition: transform 0.55s var(--ease-expo), box-shadow 0.55s var(--ease-expo);
+  animation: catalogFloat 5.5s ease-in-out infinite;
+}
+
+@keyframes catalogFloat {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -6px, 0);
+  }
 }
 
 .catalog-frame:hover {
+  animation-play-state: paused;
   transform: translateY(-8px) rotate(-0.8deg);
   box-shadow: 0 40px 80px -24px rgba(24, 28, 42, 0.32);
+}
+
+.catalog-frame:active {
+  transform: scale(0.98);
 }
 
 .catalog-frame img {
@@ -1115,11 +1229,26 @@ button {
 }
 
 .gallery-item {
-  transition: opacity 0.4s ease, transform 0.4s ease;
+  transition: opacity 0.55s var(--ease-expo), transform 0.6s var(--ease-expo);
 }
 
 .gallery-item.is-hidden {
   display: none;
+}
+
+.gallery-item.is-pop {
+  animation: galleryPopIn 0.45s var(--ease-expo) both;
+}
+
+@keyframes galleryPopIn {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
 }
 
 .gallery-card {
@@ -1131,6 +1260,17 @@ button {
   overflow: hidden;
   background: #efeff0;
   box-shadow: var(--shadow-soft);
+  transition: transform 0.22s var(--ease-expo);
+}
+
+.gallery-card:active,
+.quick-comp-btn:active,
+.filter-btn:active,
+.btn-primary:active,
+.btn-ghost:active,
+.contact-pill:active,
+.copy-btn:active {
+  transform: scale(0.96);
 }
 
 .gallery-card img {
@@ -1569,11 +1709,53 @@ button {
   }
 
   .panel-hyunah.mobile-selected {
-    box-shadow: inset 0 0 0 3px var(--hyunah-accent);
+    box-shadow: inset 0 0 0 2.5px var(--hyunah-accent);
   }
 
   .panel-hyunju.mobile-selected {
-    box-shadow: inset 0 0 0 3px var(--hyunju-accent);
+    box-shadow: inset 0 0 0 2.5px var(--hyunju-accent);
+  }
+
+  /* 선택된 모델 사진 위로 은은하게 스쳐 지나가는 빛(Sheen) 효과 (GPU transform 전용) */
+  .model-panel::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 5;
+    pointer-events: none;
+    background: linear-gradient(
+      110deg,
+      rgba(255, 255, 255, 0) 25%,
+      rgba(255, 255, 255, 0.36) 50%,
+      rgba(255, 255, 255, 0) 75%
+    );
+    transform: translate3d(-130%, 0, 0);
+    opacity: 0;
+  }
+
+  .model-panel.mobile-selected.is-shimmer::before {
+    animation: portraitSheen 0.85s var(--ease-expo);
+  }
+
+  @keyframes portraitSheen {
+    0% {
+      opacity: 0.95;
+      transform: translate3d(-130%, 0, 0);
+    }
+    100% {
+      opacity: 0;
+      transform: translate3d(130%, 0, 0);
+    }
+  }
+
+  .mobile-selected .portrait-img {
+    transform: scale(1.045);
+  }
+
+  .mobile-selected .tag-cta {
+    background: rgba(255, 255, 255, 0.92);
+    color: var(--text-primary);
+    border-color: #ffffff;
   }
 
   .watermark-name {
@@ -1615,6 +1797,7 @@ button {
     margin-top: 6px;
     padding: 4px 9px;
     font-size: 0.66rem;
+    transition: background 0.3s ease, color 0.3s ease;
   }
 
   /* 데스크톱 오버레이 카드 숨기고 모바일 전용 동적 프로필 스테이지 표시 */
@@ -1626,62 +1809,111 @@ button {
     display: block;
     width: 100%;
     max-width: 600px;
+    animation: heroStageIn 0.85s var(--ease-expo) 0.16s both;
   }
 
+  /* 슬라이딩 인디케이터가 부드럽게 이동하는 탭 바 */
   .mobile-tabs {
+    position: relative;
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: 8px;
-    margin-bottom: 10px;
+    gap: 0;
+    padding: 4px;
+    border-radius: 16px;
+    background: rgba(24, 25, 29, 0.055);
+    margin-bottom: 12px;
+  }
+
+  .mobile-tab-slider {
+    position: absolute;
+    top: 4px;
+    bottom: 4px;
+    left: 4px;
+    width: calc(50% - 4px);
+    border-radius: 12px;
+    background: #ffffff;
+    box-shadow: 0 6px 16px -6px rgba(24, 28, 42, 0.18);
+    transition: transform 0.45s var(--ease-expo);
+    z-index: 0;
+  }
+
+  .mobile-tabs.is-hyunju .mobile-tab-slider {
+    transform: translate3d(100%, 0, 0);
   }
 
   .mobile-tab {
+    position: relative;
+    z-index: 1;
     display: flex;
     align-items: center;
     justify-content: center;
     gap: 7px;
     padding: 10px 12px;
-    border-radius: 14px;
+    border-radius: 12px;
     font-size: 0.82rem;
     font-weight: 600;
     color: var(--text-secondary);
-    background: rgba(255, 255, 255, 0.75);
-    border: 1px solid var(--border-subtle);
-    transition: all 0.25s ease;
+    background: transparent;
+    border: none;
+    transition: color 0.3s ease;
   }
 
   .mobile-tab.is-active {
-    background: #ffffff;
     color: var(--text-primary);
-    box-shadow: 0 8px 20px -10px rgba(0, 0, 0, 0.16);
-    border-color: rgba(24, 25, 29, 0.15);
   }
 
   .mobile-profile-card {
     position: relative;
-    background: rgba(255, 255, 255, 0.94);
+    background: rgba(255, 255, 255, 0.96);
     border: 1px solid var(--border-subtle);
     border-radius: 20px;
     padding: 20px 18px 18px;
     box-shadow: var(--shadow-soft);
     overflow: hidden;
-    animation: mobileCardIn 0.4s var(--ease-expo);
   }
+
+  .mobile-profile-card.is-entering {
+    animation: mobileCardIn 0.42s var(--ease-expo) both;
+  }
+
+  .mobile-profile-card.is-entering .stat-item {
+    animation: statPopIn 0.44s var(--ease-expo) both;
+  }
+
+  .mobile-profile-card.is-entering .stat-item:nth-child(1) { animation-delay: 0.05s; }
+  .mobile-profile-card.is-entering .stat-item:nth-child(2) { animation-delay: 0.10s; }
+  .mobile-profile-card.is-entering .stat-item:nth-child(3) { animation-delay: 0.15s; }
+  .mobile-profile-card.is-entering .stat-item:nth-child(4) { animation-delay: 0.20s; }
 
   @keyframes mobileCardIn {
     from {
       opacity: 0;
-      transform: translateY(10px);
+      transform: translate3d(0, 12px, 0) scale(0.985);
     }
     to {
       opacity: 1;
-      transform: translateY(0);
+      transform: translate3d(0, 0, 0) scale(1);
+    }
+  }
+
+  @keyframes statPopIn {
+    from {
+      opacity: 0;
+      transform: translate3d(0, 10px, 0) scale(0.96);
+    }
+    to {
+      opacity: 1;
+      transform: translate3d(0, 0, 0) scale(1);
     }
   }
 
   .gallery-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 12px;
+  }
+
+  .gallery-item:nth-child(even) {
+    transition-delay: 0.08s;
   }
 
   .gallery-overlay {

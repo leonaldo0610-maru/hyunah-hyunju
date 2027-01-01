@@ -20,7 +20,7 @@
     rel="stylesheet"
   />
 
-  <link rel="stylesheet" href="styles.css?v=2" />
+  <link rel="stylesheet" href="styles.css?v=3" />
 </head>
 <body>
   <!-- 은은하게 움직이는 배경 오로라 오브 -->
@@ -50,6 +50,7 @@
         <button type="button" class="lang-btn" data-lang="en">EN</button>
       </div>
     </div>
+    <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
   </header>
 
   <main>
@@ -66,7 +67,7 @@
           각 모델 위에 마우스를 올리면 상세 프로필이 동적으로 나타납니다
         </p>
         <p class="hero-hint mobile-only" data-i18n="heroHintMobile">
-          각 모델 사진을 터치하여 상세 프로필을 확인해보세요
+          사진을 터치하거나 좌우로 스와이프해 프로필을 확인해보세요
         </p>
       </div>
 
@@ -253,7 +254,8 @@
 
       <!-- 모바일 전용 인터랙티브 프로필 패널 (사진 가림 없이 부드럽게 전환) -->
       <div class="mobile-profile-stage" id="mobileProfileStage" aria-live="polite">
-        <div class="mobile-tabs" role="tablist">
+        <div class="mobile-tabs" id="mobileTabs" role="tablist">
+          <span class="mobile-tab-slider" aria-hidden="true"></span>
           <button type="button" class="mobile-tab is-active" data-target="hyunah" role="tab" aria-selected="true">
             <span class="tab-dot dot-hyunah"></span>
             <span data-i18n="hyunahTab">이현아 (HYUNAH)</span>
@@ -274,6 +276,28 @@
         <span class="scroll-line"></span>
       </a>
     </section>
+
+    <!-- 에디토리얼 무한 흐름 티커 리본 (GPU 60fps) -->
+    <div class="editorial-marquee" aria-hidden="true">
+      <div class="marquee-track">
+        <div class="marquee-group">
+          <span>HYUNAH LEE</span><span class="marquee-star">✦</span>
+          <span>HYUNJU LEE</span><span class="marquee-star">✦</span>
+          <span>KIDS-TOKEI CERTIFIED</span><span class="marquee-star">✦</span>
+          <span>TOYS"R"US 2026 AUTUMN COVER</span><span class="marquee-star">✦</span>
+          <span>TWIN KIDS MODELS</span><span class="marquee-star">✦</span>
+          <span>SEOUL &amp; TOKYO</span><span class="marquee-star">✦</span>
+        </div>
+        <div class="marquee-group">
+          <span>HYUNAH LEE</span><span class="marquee-star">✦</span>
+          <span>HYUNJU LEE</span><span class="marquee-star">✦</span>
+          <span>KIDS-TOKEI CERTIFIED</span><span class="marquee-star">✦</span>
+          <span>TOYS"R"US 2026 AUTUMN COVER</span><span class="marquee-star">✦</span>
+          <span>TWIN KIDS MODELS</span><span class="marquee-star">✦</span>
+          <span>SEOUL &amp; TOKYO</span><span class="marquee-star">✦</span>
+        </div>
+      </div>
+    </div>
 
     <!-- =====================================================
          FEATURED: 토이저러스 카탈로그 커버 & 쌍둥이 하이라이트
@@ -579,6 +603,6 @@
   <!-- 토스트 알림 -->
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script src="script.js?v=2"></script>
+  <script src="script.js?v=3"></script>
 </body>
 </html>
