@@ -1,20 +1,22 @@
 /* ==========================================================================
-   HYUNAH & HYUNJU — Interactive Twin Kids Model Portfolio Script
+   HYUNAH & HYUNJU — Interactive Twin Kids Model Portfolio Script (v4)
    ========================================================================== */
 
 (function () {
   "use strict";
 
   /* ------------------------------------------------------------------------
-     1. 다국어(KR / JP / EN) 텍스트 사전 & 모델 프로필 데이터
+     1. 다국어(KR / JP / EN) 텍스트 사전 & 모델/스토리 데이터
   ------------------------------------------------------------------------- */
   const TRANSLATIONS = {
     ko: {
       brandSub: "TWIN KIDS MODELS",
       navModels: "프로필",
+      navStories: "스토리",
       navFeatured: "주요 활동",
       navGallery: "갤러리",
       navContact: "섭외 문의",
+      btnReel: "REEL",
       heroBadge: "KIDS-TOKEI 공인 쌍둥이 모델",
       heroHintDesktop: "각 모델 위에 마우스를 올리면 상세 프로필이 동적으로 나타납니다",
       heroHintMobile: "사진을 터치하거나 좌우로 스와이프해 프로필을 확인해보세요",
@@ -34,7 +36,14 @@
       asOfDate: "* 2026년 6월 측정 기준",
       btnCompCard: "컴카드 원본 보기",
       btnGallery: "화보 보기",
-      scrollExplore: "PORTFOLIO",
+      storiesKicker: "STORY HIGHLIGHTS · 터치해서 자동 릴스 감상",
+      story1: "토이저러스",
+      story2: "이현아",
+      story3: "이현주",
+      story4: "테디베어",
+      story5: "유니콘",
+      story6: "무대·한복",
+      story7: "백스테이지",
       featuredTitle: "주요 활동 및 화보",
       featuredDesc:
         "쌍둥이 특유의 밝은 에너지와 완벽한 호흡으로 브랜드 카탈로그, 스튜디오 화보, 무대 공연까지 폭넓게 활동하고 있습니다.",
@@ -49,6 +58,8 @@
       career3Desc: "거리 퍼레이드 및 공연 무대 경험을 통한 뛰어난 표현력과 집중력",
       hyunahCompBtn: "이현아 컴카드",
       hyunjuCompBtn: "이현주 컴카드",
+      lookbookTitle: "쌍둥이 시그니처 컷",
+      swipeHint: "← 옆으로 넘겨보세요 →",
       galleryTitle: "화보 & 활동 갤러리",
       galleryDesc: "사진을 클릭하시면 고화질 원본으로 감상하실 수 있습니다.",
       filterAll: "전체",
@@ -61,13 +72,20 @@
       copyEmail: "이메일 복사",
       copiedToast: "이메일 주소가 복사되었습니다: model@kids-tokei.com",
       backToTop: "맨 위로 ↑",
+      dockModels: "프로필",
+      dockReel: "릴스",
+      dockFeatured: "활동",
+      dockGallery: "갤러리",
+      dockContact: "문의",
     },
     ja: {
       brandSub: "TWIN KIDS MODELS",
       navModels: "プロフィール",
+      navStories: "ストーリー",
       navFeatured: "主な活動",
       navGallery: "ギャラリー",
       navContact: "お問い合わせ",
+      btnReel: "REEL",
       heroBadge: "キッズ時計 認定双子モデル",
       heroHintDesktop: "モデルにカーソルを合わせるとプロフィールが表示されます",
       heroHintMobile: "写真をタップまたは左右スワイプでプロフィール切替",
@@ -87,7 +105,14 @@
       asOfDate: "※ 2026年6月時点",
       btnCompCard: "コンポジを見る",
       btnGallery: "ギャラリー",
-      scrollExplore: "PORTFOLIO",
+      storiesKicker: "STORY HIGHLIGHTS · タップしてリール再生",
+      story1: "トイザらス",
+      story2: "ヒョンア",
+      story3: "ヒョンジュ",
+      story4: "テディベア",
+      story5: "ユニコーン",
+      story6: "ステージ",
+      story7: "舞台裏",
       featuredTitle: "主な活動・実績",
       featuredDesc:
         "双子ならではの明るい笑顔と息の合った表現力で、ブランドカタログ、スタジオ撮影、ステージ公演まで幅広く活動しています。",
@@ -102,6 +127,8 @@
       career3Desc: "パレードや舞台公演で培った豊かな表現力と集中力",
       hyunahCompBtn: "ヒョンア コンポジ",
       hyunjuCompBtn: "ヒョンジュ コンポジ",
+      lookbookTitle: "双子シグネチャーカット",
+      swipeHint: "← 横にスワイプ →",
       galleryTitle: "ポートフォリオギャラリー",
       galleryDesc: "写真をクリックすると高画質でご覧いただけます。",
       filterAll: "すべて",
@@ -114,13 +141,20 @@
       copyEmail: "メールをコピー",
       copiedToast: "メールアドレスをコピーしました: model@kids-tokei.com",
       backToTop: "トップへ ↑",
+      dockModels: "プロフィール",
+      dockReel: "リール",
+      dockFeatured: "活動",
+      dockGallery: "写真",
+      dockContact: "連絡",
     },
     en: {
       brandSub: "TWIN KIDS MODELS",
       navModels: "Profiles",
+      navStories: "Stories",
       navFeatured: "Featured",
       navGallery: "Gallery",
       navContact: "Contact",
+      btnReel: "REEL",
       heroBadge: "KIDS-TOKEI CERTIFIED TWIN MODELS",
       heroHintDesktop: "Hover over either model to dynamically reveal her profile",
       heroHintMobile: "Tap or swipe left/right to explore each profile",
@@ -140,7 +174,14 @@
       asOfDate: "* Measured as of June 2026",
       btnCompCard: "View Comp Card",
       btnGallery: "Gallery",
-      scrollExplore: "PORTFOLIO",
+      storiesKicker: "STORY HIGHLIGHTS · TAP TO PLAY REEL",
+      story1: "Toys\"R\"Us",
+      story2: "Hyunah",
+      story3: "Hyunju",
+      story4: "Teddy Bear",
+      story5: "Unicorn",
+      story6: "Hanbok",
+      story7: "Backstage",
       featuredTitle: "Featured Work & Career",
       featuredDesc:
         "Bringing radiant twin chemistry to brand catalogs, fashion editorials, and traditional dance stage performances.",
@@ -155,6 +196,8 @@
       career3Desc: "Experienced in cultural parades and live stage performances",
       hyunahCompBtn: "Hyunah Comp Card",
       hyunjuCompBtn: "Hyunju Comp Card",
+      lookbookTitle: "Twin Signature Cuts",
+      swipeHint: "← Swipe horizontally →",
       galleryTitle: "Portfolio Gallery",
       galleryDesc: "Click any photo to view in full resolution.",
       filterAll: "All",
@@ -167,6 +210,11 @@
       copyEmail: "Copy Email",
       copiedToast: "Email copied: model@kids-tokei.com",
       backToTop: "Back to Top ↑",
+      dockModels: "Models",
+      dockReel: "Reel",
+      dockFeatured: "Work",
+      dockGallery: "Gallery",
+      dockContact: "Book",
     },
   };
 
@@ -179,6 +227,11 @@
       dob: "2018.12.24",
       height: "130",
       sizes: "69 · 59 · 79",
+      meters: [
+        { k: "B", v: 69, r: 0.78 },
+        { k: "W", v: 59, r: 0.66 },
+        { k: "H", v: 79, r: 0.9 },
+      ],
       compCardSrc: "images/hyunah-compcard.jpg",
       compCardCaption: "HYUNAH LEE (이현아) — KIDS-TOKEI Official Comp Card",
     },
@@ -190,16 +243,73 @@
       dob: "2018.12.24",
       height: "130",
       sizes: "61 · 58 · 69",
+      meters: [
+        { k: "B", v: 61, r: 0.69 },
+        { k: "W", v: 58, r: 0.65 },
+        { k: "H", v: 69, r: 0.78 },
+      ],
       compCardSrc: "images/hyunju-compcard.jpg",
       compCardCaption: "HYUNJU LEE (이현주) — KIDS-TOKEI Official Comp Card",
     },
   };
 
+  const STORY_SLIDES = [
+    {
+      src: "images/catalog-toysrus.jpg",
+      tag: "COVER MODEL · 2026 AUTUMN",
+      title: "HYUNAH & HYUNJU",
+      sub: "Toys\"R\"Us × KIDS-TOKEI",
+      caption: "Toys\"R\"Us Original Brand Catalog 2026 Autumn 메인 표지",
+    },
+    {
+      src: "images/hyunah-solo.jpg",
+      tag: "TWIN A · 130CM",
+      title: "HYUNAH LEE (이현아)",
+      sub: "KIDS-TOKEI Certified Model",
+      caption: "이현아 · 2018.12.24 · B69 / W59 / H79",
+    },
+    {
+      src: "images/hyunju-solo.jpg",
+      tag: "TWIN B · 130CM",
+      title: "HYUNJU LEE (이현주)",
+      sub: "KIDS-TOKEI Certified Model",
+      caption: "이현주 · 2018.12.24 · B61 / W58 / H69",
+    },
+    {
+      src: "images/duo-teddy-1.jpg",
+      tag: "STUDIO DUO",
+      title: "TEDDY BEAR EDITORIAL",
+      sub: "Twin Synergy Lookbook",
+      caption: "환한 미소와 완벽한 쌍둥이 호흡의 스튜디오 메인 화보",
+    },
+    {
+      src: "images/duo-unicorn-sit.jpg",
+      tag: "STUDIO CLOSE-UP",
+      title: "UNICORN PORTRAIT",
+      sub: "Twin Synergy Lookbook",
+      caption: "사랑스러운 표정 연기가 돋보이는 클로즈업 화보",
+    },
+    {
+      src: "images/dance-hanbok.jpg",
+      tag: "STAGE & PARADE",
+      title: "KOREAN TRADITIONAL DANCE",
+      sub: "Street Parade Performance",
+      caption: "화려한 한복 의상과 함께한 거리 퍼레이드 공연",
+    },
+    {
+      src: "images/dance-backstage.jpg",
+      tag: "BACKSTAGE",
+      title: "PERFORMANCE MOMENT",
+      sub: "Live Stage Experience",
+      caption: "무대 뒤 생생한 에너지와 프로페셔널한 집중력",
+    },
+  ];
+
   let currentLang = "ko";
   let activeMobileModel = "hyunah";
 
   /* ------------------------------------------------------------------------
-     2. 스플릿 스테이지 인터랙션 (데스크톱 호버 + 미세 패럴랙스 + 모바일 탭)
+     2. 스플릿 스테이지 인터랙션 (데스크톱 호버/패럴랙스 + 모바일 탭/스와이프)
   ------------------------------------------------------------------------- */
   const twinStage = document.getElementById("twinStage");
   const panelHyunah = document.getElementById("panel-hyunah");
@@ -224,14 +334,12 @@
     const watermark = panel.querySelector(".watermark-name");
     const portrait = panel.querySelector(".portrait-wrap");
 
-    // 데스크톱 호버 진입
     panel.addEventListener("mouseenter", () => {
       if (isMobileViewport()) return;
       setHoverState(modelId);
       panel.setAttribute("aria-expanded", "true");
     });
 
-    // 데스크톱 마우스 움직임에 따른 부드러운 3D 패럴랙스
     panel.addEventListener("mousemove", (e) => {
       if (isMobileViewport()) return;
       const rect = panel.getBoundingClientRect();
@@ -246,7 +354,6 @@
       }
     });
 
-    // 데스크톱 호버 이탈
     panel.addEventListener("mouseleave", () => {
       if (isMobileViewport()) return;
       setHoverState(null);
@@ -255,7 +362,6 @@
       if (portrait) portrait.style.transform = "";
     });
 
-    // 키보드 포커스 지원
     panel.addEventListener("focus", () => {
       if (!isMobileViewport()) {
         setHoverState(modelId);
@@ -272,13 +378,11 @@
       }
     });
 
-    // 클릭/터치: 모바일에서는 해당 모델 프로필을 아래에 부드럽게 전환, 데스크톱에서는 고정 토글
     panel.addEventListener("click", (e) => {
-      // 내부 버튼/링크 클릭은 그대로 동작
       if (e.target.closest("button, a")) return;
 
       if (isMobileViewport()) {
-        selectMobileModel(modelId);
+        selectMobileModel(modelId, true);
       } else {
         const alreadyActive = panel.classList.contains("is-active");
         panels.forEach((p) => p.classList.remove("is-active"));
@@ -298,55 +402,63 @@
     const mainName = modelId === "hyunah" ? t.hyunahNameMain : t.hyunjuNameMain;
     const btnClass = modelId === "hyunah" ? "btn-hyunah" : "btn-hyunju";
 
-    mobileProfileCard.className = `mobile-profile-card theme-${modelId}`;
-    if (animate) {
-      requestAnimationFrame(() => {
-        mobileProfileCard.classList.add("is-entering");
-      });
-    }
+    const metersHtml = model.meters
+      .map(
+        (m) => `
+        <div class="meter-row">
+          <span class="meter-key">${m.k}</span>
+          <div class="meter-track"><span class="meter-fill" style="--ratio: ${m.r}"></span></div>
+          <span class="meter-val">${m.v}</span>
+        </div>`
+      )
+      .join("");
 
+    mobileProfileCard.className = `mobile-profile-card theme-${modelId}`;
     mobileProfileCard.innerHTML = `
       <div class="profile-card-accent"></div>
-      <div class="profile-header">
-        <div>
-          <span class="profile-cert-pill">${t.certBadge}</span>
-          <h2 class="profile-name">
-            <span>${mainName}</span>
-            <span class="profile-name-sub">${model.enName}</span>
-          </h2>
-          <p class="profile-kana">${model.kana}</p>
+      <div class="mobile-profile-anim${animate ? " is-entering" : ""}">
+        <div class="profile-header">
+          <div>
+            <span class="profile-cert-pill">${t.certBadge}</span>
+            <h2 class="profile-name">
+              <span>${mainName}</span>
+              <span class="profile-name-sub">${model.enName}</span>
+            </h2>
+            <p class="profile-kana">${model.kana}</p>
+          </div>
+          <span class="profile-twin-chip">${model.chip}</span>
         </div>
-        <span class="profile-twin-chip">${model.chip}</span>
-      </div>
-      <dl class="profile-stats">
-        <div class="stat-item">
-          <dt>${t.labelDob}</dt>
-          <dd>${model.dob}</dd>
+        <dl class="profile-stats">
+          <div class="stat-item">
+            <dt>${t.labelDob}</dt>
+            <dd>${model.dob}</dd>
+          </div>
+          <div class="stat-item">
+            <dt>${t.labelAgeGender}</dt>
+            <dd>${t.ageGenderVal}</dd>
+          </div>
+          <div class="stat-item">
+            <dt>${t.labelHeight}</dt>
+            <dd class="stat-highlight">${model.height} <span>cm</span></dd>
+          </div>
+          <div class="stat-item">
+            <dt>${t.labelSizes}</dt>
+            <dd>${model.sizes} <span>cm</span></dd>
+          </div>
+        </dl>
+        <div class="size-meters" aria-hidden="true">${metersHtml}</div>
+        <p class="profile-footnote">${t.asOfDate}</p>
+        <div class="profile-actions">
+          <button
+            type="button"
+            class="btn-primary ${btnClass} js-open-compcard"
+            data-src="${model.compCardSrc}"
+            data-caption="${model.compCardCaption}"
+          >
+            ${t.btnCompCard}
+          </button>
+          <a href="#gallery" class="btn-ghost">${t.btnGallery}</a>
         </div>
-        <div class="stat-item">
-          <dt>${t.labelAgeGender}</dt>
-          <dd>${t.ageGenderVal}</dd>
-        </div>
-        <div class="stat-item">
-          <dt>${t.labelHeight}</dt>
-          <dd class="stat-highlight">${model.height} <span>cm</span></dd>
-        </div>
-        <div class="stat-item">
-          <dt>${t.labelSizes}</dt>
-          <dd>${model.sizes} <span>cm</span></dd>
-        </div>
-      </dl>
-      <p class="profile-footnote">${t.asOfDate}</p>
-      <div class="profile-actions">
-        <button
-          type="button"
-          class="btn-primary ${btnClass} js-open-compcard"
-          data-src="${model.compCardSrc}"
-          data-caption="${model.compCardCaption}"
-        >
-          ${t.btnCompCard}
-        </button>
-        <a href="#gallery" class="btn-ghost">${t.btnGallery}</a>
       </div>
     `;
   }
@@ -362,7 +474,6 @@
       mobileTabsContainer.classList.toggle("is-hyunju", modelId === "hyunju");
     }
 
-    // 선택 시 해당 모델 사진 위로 은은한 빛(Sheen) 스윕 재생
     if (animate) {
       const targetPanel = modelId === "hyunah" ? panelHyunah : panelHyunju;
       panels.forEach((p) => p.classList.remove("is-shimmer"));
@@ -384,7 +495,7 @@
     tab.addEventListener("click", () => selectMobileModel(tab.dataset.target, true));
   });
 
-  // 모바일 좌우 스와이프로 이현아 <-> 이현주 프로필 자연스럽게 전환 (수직 스크롤 방해 없음)
+  // 모바일 좌우 스와이프로 이현아 <-> 이현주 프로필 전환 (수직 스크롤 방해 없음)
   [twinStage, mobileProfileStage].forEach((zone) => {
     if (!zone) return;
     let startX = 0;
@@ -416,7 +527,6 @@
     );
   });
 
-  // 초기 모바일 카드 렌더링
   selectMobileModel("hyunah", false);
   if (!isMobileViewport()) {
     setHoverState(null);
@@ -424,8 +534,6 @@
     panelHyunju.classList.remove("mobile-selected");
   }
 
-  // 모바일 스크롤 시 주소창 높이 변화로 발생하는 window resize 무시,
-  // 오직 데스크톱 <-> 모바일 브레이크포인트(960px) 전환 시에만 레이아웃 동기화
   const handleBreakpointChange = (e) => {
     if (!e.matches) {
       setHoverState(null);
@@ -442,7 +550,7 @@
     mobileMql.addListener(handleBreakpointChange);
   }
 
-  // 앵커 링크 클릭 시에만 부드러운 스크롤 적용 (동적 링크 포함, 터치 스크롤 간섭 방지)
+  // 앵커 링크 부드러운 스크롤 (동적 링크 포함)
   document.addEventListener("click", (e) => {
     const anchor = e.target.closest('a[href^="#"]');
     if (!anchor) return;
@@ -456,7 +564,135 @@
   });
 
   /* ------------------------------------------------------------------------
-     3. 다국어 전환 (KR / JP / EN)
+     3. 풀스크린 스토리 릴스 플레이어 (자동 재생 + 좌우 탭/스와이프 + 홀드 일시정지)
+  ------------------------------------------------------------------------- */
+  const storyModal = document.getElementById("storyModal");
+  const storyShell = document.getElementById("storyShell");
+  const storyProgressBars = document.getElementById("storyProgressBars");
+  const storyImg = document.getElementById("storyImg");
+  const storyTitle = document.getElementById("storyTitle");
+  const storySub = document.getElementById("storySub");
+  const storyTag = document.getElementById("storyTag");
+  const storyCaption = document.getElementById("storyCaption");
+  const storyCloseBtn = document.getElementById("storyCloseBtn");
+  const storyPrevZone = document.getElementById("storyPrevZone");
+  const storyNextZone = document.getElementById("storyNextZone");
+
+  let storyIndex = 0;
+  let storyTimer = null;
+  let storyOpen = false;
+  const STORY_DURATION = 4500;
+
+  function buildStoryBars() {
+    storyProgressBars.innerHTML = STORY_SLIDES.map(
+      () => '<div class="story-bar-track"><span class="story-bar-fill"></span></div>'
+    ).join("");
+  }
+
+  function showStorySlide(index) {
+    clearTimeout(storyTimer);
+    if (index < 0) index = 0;
+    if (index >= STORY_SLIDES.length) {
+      closeStory();
+      return;
+    }
+
+    storyIndex = index;
+    const slide = STORY_SLIDES[storyIndex];
+
+    storyTitle.textContent = slide.title;
+    storySub.textContent = slide.sub;
+    storyTag.textContent = slide.tag;
+    storyCaption.textContent = slide.caption;
+
+    storyImg.classList.remove("is-kenburns");
+    storyImg.src = slide.src;
+    storyImg.alt = slide.caption;
+
+    const tracks = storyProgressBars.querySelectorAll(".story-bar-track");
+    tracks.forEach((tr, i) => {
+      tr.classList.remove("is-done", "is-running");
+      if (i < storyIndex) tr.classList.add("is-done");
+      if (i === storyIndex) {
+        tr.innerHTML = '<span class="story-bar-fill"></span>';
+      }
+    });
+
+    requestAnimationFrame(() => {
+      storyImg.classList.add("is-kenburns");
+      if (tracks[storyIndex]) {
+        tracks[storyIndex].classList.add("is-running");
+      }
+    });
+
+    storyTimer = setTimeout(() => {
+      showStorySlide(storyIndex + 1);
+    }, STORY_DURATION);
+  }
+
+  function openStory(startIdx = 0) {
+    storyOpen = true;
+    buildStoryBars();
+    storyModal.classList.add("is-open");
+    storyModal.setAttribute("aria-hidden", "false");
+    document.body.style.overflow = "hidden";
+    showStorySlide(startIdx);
+  }
+
+  function closeStory() {
+    storyOpen = false;
+    clearTimeout(storyTimer);
+    storyModal.classList.remove("is-open");
+    storyModal.setAttribute("aria-hidden", "true");
+    storyShell.classList.remove("is-paused");
+    document.body.style.overflow = "";
+  }
+
+  document.addEventListener("click", (e) => {
+    const storyTrigger = e.target.closest(".js-open-story");
+    if (storyTrigger) {
+      const idx = Number(storyTrigger.dataset.storyIndex || 0);
+      openStory(idx);
+    }
+  });
+
+  storyCloseBtn.addEventListener("click", closeStory);
+  storyPrevZone.addEventListener("click", () => showStorySlide(storyIndex - 1));
+  storyNextZone.addEventListener("click", () => showStorySlide(storyIndex + 1));
+
+  storyModal.addEventListener("click", (e) => {
+    if (e.target.dataset.storyClose === "true") closeStory();
+  });
+
+  // 스토리 스와이프 지원 (좌/우 넘김, 아래로 스와이프 닫기)
+  let storyTouchX = 0;
+  let storyTouchY = 0;
+  storyShell.addEventListener(
+    "touchstart",
+    (e) => {
+      if (e.touches.length !== 1) return;
+      storyTouchX = e.touches[0].clientX;
+      storyTouchY = e.touches[0].clientY;
+    },
+    { passive: true }
+  );
+  storyShell.addEventListener(
+    "touchend",
+    (e) => {
+      if (e.changedTouches.length !== 1) return;
+      const dx = e.changedTouches[0].clientX - storyTouchX;
+      const dy = e.changedTouches[0].clientY - storyTouchY;
+      if (dy > 80 && Math.abs(dy) > Math.abs(dx) * 1.4) {
+        closeStory();
+      } else if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.3) {
+        showStorySlide(dx < 0 ? storyIndex + 1 : storyIndex - 1);
+      }
+    },
+    { passive: true }
+  );
+
+  /* ------------------------------------------------------------------------
+     4. 다국어 전환 (KR / JP / EN)
   ------------------------------------------------------------------------- */
   const langBtns = document.querySelectorAll(".lang-btn");
 
@@ -476,7 +712,7 @@
       btn.classList.toggle("is-active", btn.dataset.lang === lang);
     });
 
-    renderMobileProfileCard(activeMobileModel);
+    renderMobileProfileCard(activeMobileModel, false);
   }
 
   langBtns.forEach((btn) => {
@@ -484,7 +720,7 @@
   });
 
   /* ------------------------------------------------------------------------
-     4. 갤러리 카테고리 필터
+     5. 갤러리 카테고리 필터 (스태거 팝인 애니메이션)
   ------------------------------------------------------------------------- */
   const filterBtns = document.querySelectorAll(".filter-btn");
   const galleryItems = document.querySelectorAll(".gallery-item");
@@ -511,7 +747,7 @@
   });
 
   /* ------------------------------------------------------------------------
-     5. 고화질 라이트박스 모달 (갤러리 + 컴카드 + 키보드/터치 스와이프)
+     6. 고화질 라이트박스 모달 (갤러리 + 컴카드 + 키보드/터치 스와이프)
   ------------------------------------------------------------------------- */
   const lightbox = document.getElementById("lightbox");
   const lightboxImg = document.getElementById("lightboxImg");
@@ -564,47 +800,30 @@
     updateLightboxView();
   }
 
-  // 이벤트 위임으로 동적 버튼(모바일 컴카드 버튼 포함) 모두 처리
   document.addEventListener("click", (e) => {
     const compBtn = e.target.closest(".js-open-compcard");
     if (compBtn) {
       e.stopPropagation();
-      openLightbox(
-        [
-          {
-            src: compBtn.dataset.src,
-            caption: compBtn.dataset.caption,
-          },
-        ],
-        0
-      );
+      openLightbox([{ src: compBtn.dataset.src, caption: compBtn.dataset.caption }], 0);
       return;
     }
 
     const trigger = e.target.closest(".js-lightbox-trigger");
     if (trigger) {
-      // 갤러리 내 클릭 시 현재 표시 중인 갤러리 목록으로 슬라이드 가능
       const inGallery = trigger.closest("#galleryGrid");
+      const inLookbook = trigger.closest("#lookbookTrack");
       if (inGallery) {
         const visibleTriggers = Array.from(
           document.querySelectorAll("#galleryGrid .gallery-item:not(.is-hidden) .js-lightbox-trigger")
         );
-        const items = visibleTriggers.map((el) => ({
-          src: el.dataset.src,
-          caption: el.dataset.caption,
-        }));
-        const idx = visibleTriggers.indexOf(trigger);
-        openLightbox(items, Math.max(0, idx));
+        const items = visibleTriggers.map((el) => ({ src: el.dataset.src, caption: el.dataset.caption }));
+        openLightbox(items, Math.max(0, visibleTriggers.indexOf(trigger)));
+      } else if (inLookbook) {
+        const slides = Array.from(document.querySelectorAll("#lookbookTrack .js-lightbox-trigger"));
+        const items = slides.map((el) => ({ src: el.dataset.src, caption: el.dataset.caption }));
+        openLightbox(items, Math.max(0, slides.indexOf(trigger)));
       } else {
-        openLightbox(
-          [
-            {
-              src: trigger.dataset.src,
-              caption: trigger.dataset.caption,
-            },
-          ],
-          0
-        );
+        openLightbox([{ src: trigger.dataset.src, caption: trigger.dataset.caption }], 0);
       }
     }
   });
@@ -618,13 +837,18 @@
   });
 
   document.addEventListener("keydown", (e) => {
+    if (storyOpen) {
+      if (e.key === "Escape") closeStory();
+      if (e.key === "ArrowLeft") showStorySlide(storyIndex - 1);
+      if (e.key === "ArrowRight") showStorySlide(storyIndex + 1);
+      return;
+    }
     if (!lightbox.classList.contains("is-open")) return;
     if (e.key === "Escape") closeLightbox();
     if (e.key === "ArrowLeft") stepLightbox(-1);
     if (e.key === "ArrowRight") stepLightbox(1);
   });
 
-  // 모바일 라이트박스 좌우 스와이프
   let touchStartX = 0;
   lightbox.addEventListener(
     "touchstart",
@@ -645,7 +869,7 @@
   );
 
   /* ------------------------------------------------------------------------
-     6. 이메일 복사 & 토스트 알림
+     7. 이메일 복사 & 토스트 알림
   ------------------------------------------------------------------------- */
   const copyEmailBtn = document.getElementById("copyEmailBtn");
   const toastEl = document.getElementById("toast");
@@ -678,7 +902,7 @@
   }
 
   /* ------------------------------------------------------------------------
-     7. 스크롤 리빌 애니메이션 (IntersectionObserver)
+     8. 스크롤 리빌 + 모바일 독 스크롤 스파이 + 상단 스크롤 진행 바
   ------------------------------------------------------------------------- */
   const revealEls = document.querySelectorAll(".reveal");
   if ("IntersectionObserver" in window) {
@@ -691,15 +915,34 @@
           }
         });
       },
-      { threshold: 0.12, rootMargin: "0px 0px -30px 0px" }
+      { threshold: 0.1, rootMargin: "0px 0px -24px 0px" }
     );
     revealEls.forEach((el) => observer.observe(el));
+
+    // 모바일 하단 플로팅 독 현재 섹션 자동 하이라이트
+    const dockLinks = document.querySelectorAll(".mobile-dock .dock-link[data-section]");
+    const trackedSections = ["models", "featured", "gallery", "contact"]
+      .map((id) => document.getElementById(id))
+      .filter(Boolean);
+
+    const sectionSpy = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            const activeId = entry.target.id;
+            dockLinks.forEach((link) => {
+              link.classList.toggle("is-active", link.dataset.section === activeId);
+            });
+          }
+        });
+      },
+      { rootMargin: "-35% 0px -50% 0px", threshold: 0 }
+    );
+    trackedSections.forEach((sec) => sectionSpy.observe(sec));
   } else {
     revealEls.forEach((el) => el.classList.add("is-visible"));
   }
-  /* ------------------------------------------------------------------------
-     8. 상단 그라데이션 스크롤 진행 바 (rAF + passive + GPU scaleX 전용)
-  ------------------------------------------------------------------------- */
+
   const scrollProgress = document.getElementById("scrollProgress");
   if (scrollProgress) {
     let ticking = false;

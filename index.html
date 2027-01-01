@@ -2,7 +2,8 @@
 <html lang="ko">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#faf9f7" />
   <title>HYUNAH &amp; HYUNJU | Twin Kids Model Portfolio</title>
   <meta name="description" content="KIDS-TOKEI 공인 쌍둥이 아역 모델 이현아(Hyunah Lee) & 이현주(Hyunju Lee) 공식 포트폴리오 홈페이지" />
 
@@ -16,14 +17,14 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Noto+Sans+JP:wght@300;400;500;700&family=Noto+Sans+KR:wght@300;400;500;700&family=Outfit:wght@300;400;500;600;700&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Noto+Sans+JP:wght@300;400;500;700&family=Noto+Sans+KR:wght@300;400;500;700&family=Outfit:wght@300;400;500;600;700;800&display=swap"
     rel="stylesheet"
   />
 
-  <link rel="stylesheet" href="styles.css?v=3" />
+  <link rel="stylesheet" href="styles.css?v=4" />
 </head>
 <body>
-  <!-- 은은하게 움직이는 배경 오로라 오브 -->
+  <!-- 은은한 배경 오로라 오브 (순수 radial-gradient, GPU 부담 제로) -->
   <div class="ambient-bg" aria-hidden="true">
     <div class="ambient-orb orb-hyunah"></div>
     <div class="ambient-orb orb-hyunju"></div>
@@ -39,15 +40,23 @@
 
       <nav class="main-nav" aria-label="Primary Navigation">
         <a href="#models" data-i18n="navModels">프로필</a>
+        <a href="#stories" data-i18n="navStories">스토리</a>
         <a href="#featured" data-i18n="navFeatured">주요 활동</a>
         <a href="#gallery" data-i18n="navGallery">갤러리</a>
         <a href="#contact" data-i18n="navContact">섭외 문의</a>
       </nav>
 
-      <div class="lang-switch" role="group" aria-label="Language selector">
-        <button type="button" class="lang-btn is-active" data-lang="ko">KR</button>
-        <button type="button" class="lang-btn" data-lang="ja">JP</button>
-        <button type="button" class="lang-btn" data-lang="en">EN</button>
+      <div class="header-actions">
+        <button type="button" class="reel-launch-btn js-open-story" data-story-index="0" aria-label="스토리 릴스 재생">
+          <span class="reel-play-icon" aria-hidden="true">▶</span>
+          <span data-i18n="btnReel">REEL</span>
+        </button>
+
+        <div class="lang-switch" role="group" aria-label="Language selector">
+          <button type="button" class="lang-btn is-active" data-lang="ko">KR</button>
+          <button type="button" class="lang-btn" data-lang="ja">JP</button>
+          <button type="button" class="lang-btn" data-lang="en">EN</button>
+        </div>
       </div>
     </div>
     <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
@@ -61,7 +70,7 @@
       <div class="hero-intro">
         <span class="eyebrow-badge">
           <span class="pulse-dot"></span>
-          <span data-i18n="heroBadge">KIDS-TOKEI CERTIFIED MODELS</span>
+          <span data-i18n="heroBadge">KIDS-TOKEI 공인 쌍둥이 모델</span>
         </span>
         <p class="hero-hint desktop-only" data-i18n="heroHintDesktop">
           각 모델 위에 마우스를 올리면 상세 프로필이 동적으로 나타납니다
@@ -85,6 +94,7 @@
           <div class="panel-backdrop" aria-hidden="true"></div>
           <div class="watermark-name" aria-hidden="true">HYUNAH</div>
           <div class="panel-glow" aria-hidden="true"></div>
+          <span class="corner-chip chip-hyunah" aria-hidden="true">01 · A</span>
 
           <div class="portrait-wrap">
             <img
@@ -142,6 +152,25 @@
               </div>
             </dl>
 
+            <!-- 3사이즈 시각적 프로포션 바 -->
+            <div class="size-meters" aria-hidden="true">
+              <div class="meter-row">
+                <span class="meter-key">B</span>
+                <div class="meter-track"><span class="meter-fill" style="--ratio: 0.78"></span></div>
+                <span class="meter-val">69</span>
+              </div>
+              <div class="meter-row">
+                <span class="meter-key">W</span>
+                <div class="meter-track"><span class="meter-fill" style="--ratio: 0.66"></span></div>
+                <span class="meter-val">59</span>
+              </div>
+              <div class="meter-row">
+                <span class="meter-key">H</span>
+                <div class="meter-track"><span class="meter-fill" style="--ratio: 0.90"></span></div>
+                <span class="meter-val">79</span>
+              </div>
+            </div>
+
             <p class="profile-footnote" data-i18n="asOfDate">* 2026년 6월 측정 기준</p>
 
             <div class="profile-actions">
@@ -178,6 +207,7 @@
           <div class="panel-backdrop" aria-hidden="true"></div>
           <div class="watermark-name" aria-hidden="true">HYUNJU</div>
           <div class="panel-glow" aria-hidden="true"></div>
+          <span class="corner-chip chip-hyunju" aria-hidden="true">02 · B</span>
 
           <div class="portrait-wrap">
             <img
@@ -235,6 +265,25 @@
               </div>
             </dl>
 
+            <!-- 3사이즈 시각적 프로포션 바 -->
+            <div class="size-meters" aria-hidden="true">
+              <div class="meter-row">
+                <span class="meter-key">B</span>
+                <div class="meter-track"><span class="meter-fill" style="--ratio: 0.69"></span></div>
+                <span class="meter-val">61</span>
+              </div>
+              <div class="meter-row">
+                <span class="meter-key">W</span>
+                <div class="meter-track"><span class="meter-fill" style="--ratio: 0.65"></span></div>
+                <span class="meter-val">58</span>
+              </div>
+              <div class="meter-row">
+                <span class="meter-key">H</span>
+                <div class="meter-track"><span class="meter-fill" style="--ratio: 0.78"></span></div>
+                <span class="meter-val">69</span>
+              </div>
+            </div>
+
             <p class="profile-footnote" data-i18n="asOfDate">* 2026년 6월 측정 기준</p>
 
             <div class="profile-actions">
@@ -252,7 +301,7 @@
         </article>
       </div>
 
-      <!-- 모바일 전용 인터랙티브 프로필 패널 (사진 가림 없이 부드럽게 전환) -->
+      <!-- 모바일 전용 인터랙티브 프로필 패널 (슬라이딩 탭 + 스태거 카드 + 시각적 사이즈 바) -->
       <div class="mobile-profile-stage" id="mobileProfileStage" aria-live="polite">
         <div class="mobile-tabs" id="mobileTabs" role="tablist">
           <span class="mobile-tab-slider" aria-hidden="true"></span>
@@ -267,14 +316,74 @@
         </div>
 
         <div class="mobile-profile-card theme-hyunah" id="mobileProfileCard">
-          <!-- JS가 선택된 모델 정보로 부드럽게 채웁니다 -->
+          <!-- JS가 선택된 모델 정보 + 프로포션 바로 부드럽게 채웁니다 -->
         </div>
       </div>
+    </section>
 
-      <a href="#featured" class="scroll-cue" aria-label="아래로 스크롤">
-        <span data-i18n="scrollExplore">PORTFOLIO</span>
-        <span class="scroll-line"></span>
-      </a>
+    <!-- =====================================================
+         STORIES: 인스타그램 스토리 스타일 하이라이트 릴스 바
+    ====================================================== -->
+    <section class="stories-section" id="stories" aria-label="하이라이트 스토리">
+      <div class="container">
+        <div class="stories-header">
+          <span class="stories-kicker">
+            <span class="live-dot"></span>
+            <span data-i18n="storiesKicker">STORY HIGHLIGHTS · 터치해서 자동 릴스 감상</span>
+          </span>
+        </div>
+
+        <div class="story-strip" role="list">
+          <button type="button" class="story-item js-open-story" data-story-index="0" role="listitem">
+            <span class="story-ring ring-gold">
+              <img src="images/catalog-toysrus.jpg" alt="토이저러스 카탈로그 스토리" decoding="async" />
+            </span>
+            <span class="story-label" data-i18n="story1">토이저러스</span>
+          </button>
+
+          <button type="button" class="story-item js-open-story" data-story-index="1" role="listitem">
+            <span class="story-ring ring-hyunah">
+              <img src="images/hyunah-solo.jpg" alt="이현아 솔로 스토리" decoding="async" />
+            </span>
+            <span class="story-label" data-i18n="story2">이현아</span>
+          </button>
+
+          <button type="button" class="story-item js-open-story" data-story-index="2" role="listitem">
+            <span class="story-ring ring-hyunju">
+              <img src="images/hyunju-solo.jpg" alt="이현주 솔로 스토리" decoding="async" />
+            </span>
+            <span class="story-label" data-i18n="story3">이현주</span>
+          </button>
+
+          <button type="button" class="story-item js-open-story" data-story-index="3" role="listitem">
+            <span class="story-ring ring-duo">
+              <img src="images/duo-teddy-1.jpg" alt="테디베어 듀오 화보 스토리" decoding="async" />
+            </span>
+            <span class="story-label" data-i18n="story4">테디베어</span>
+          </button>
+
+          <button type="button" class="story-item js-open-story" data-story-index="4" role="listitem">
+            <span class="story-ring ring-pastel">
+              <img src="images/duo-unicorn-sit.jpg" alt="유니콘 화보 스토리" decoding="async" />
+            </span>
+            <span class="story-label" data-i18n="story5">유니콘</span>
+          </button>
+
+          <button type="button" class="story-item js-open-story" data-story-index="5" role="listitem">
+            <span class="story-ring ring-stage">
+              <img src="images/dance-hanbok.jpg" alt="한복 무대 공연 스토리" decoding="async" />
+            </span>
+            <span class="story-label" data-i18n="story6">무대·한복</span>
+          </button>
+
+          <button type="button" class="story-item js-open-story" data-story-index="6" role="listitem">
+            <span class="story-ring ring-dark">
+              <img src="images/dance-backstage.jpg" alt="백스테이지 스토리" decoding="async" />
+            </span>
+            <span class="story-label" data-i18n="story7">백스테이지</span>
+          </button>
+        </div>
+      </div>
     </section>
 
     <!-- 에디토리얼 무한 흐름 티커 리본 (GPU 60fps) -->
@@ -300,7 +409,7 @@
     </div>
 
     <!-- =====================================================
-         FEATURED: 토이저러스 카탈로그 커버 & 쌍둥이 하이라이트
+         FEATURED: 모던 벤토 쇼케이스 & 가로 스냅 룩북 릴
     ====================================================== -->
     <section class="section featured-section" id="featured">
       <div class="container">
@@ -328,7 +437,7 @@
                 loading="lazy" decoding="async"
               />
               <span class="zoom-badge">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                   <circle cx="11" cy="11" r="7" />
                   <path d="M21 21l-4.35-4.35M11 8v6M8 11h6" />
                 </svg>
@@ -337,32 +446,45 @@
             </button>
           </div>
 
-          <!-- 경력 및 강점 카드 -->
+          <!-- 모던 다크-악센트 벤토 카드 + 경력 카드 -->
           <div class="featured-details reveal">
-            <span class="highlight-tag">2026 AUTUMN COVER MODEL</span>
-            <h3 class="featured-subtitle">Toys"R"Us Original Brand Catalog</h3>
-            <p class="featured-text" data-i18n="featuredBody">
-              KIDS-TOKEI × 토이저러스(Toys"R"Us) 2026 Autumn 오리지널 브랜드 카탈로그 메인 커버 모델로 선정되어,
-              사랑스럽고 생동감 넘치는 쌍둥이 케미를 선보였습니다.
-            </p>
+            <div class="synergy-bento">
+              <div class="synergy-top">
+                <span class="highlight-tag-dark">2026 AUTUMN COVER</span>
+                <div class="synergy-avatars" aria-hidden="true">
+                  <img src="images/hyunah-solo.jpg" alt="" />
+                  <img src="images/hyunju-solo.jpg" alt="" />
+                </div>
+              </div>
+              <h3 class="featured-subtitle">Toys"R"Us Original Brand Catalog</h3>
+              <p class="featured-text-dark" data-i18n="featuredBody">
+                KIDS-TOKEI × 토이저러스(Toys"R"Us) 2026 Autumn 오리지널 브랜드 카탈로그 메인 커버 모델로 선정되어,
+                사랑스럽고 생동감 넘치는 쌍둥이 케미를 선보였습니다.
+              </p>
+              <div class="synergy-pills">
+                <span>✦ TWIN SYNERGY</span>
+                <span>✦ 130cm</span>
+                <span>✦ 2018.12.24</span>
+              </div>
+            </div>
 
             <div class="career-highlights">
               <div class="career-card">
-                <span class="career-icon">✦</span>
+                <span class="career-icon icon-blue">01</span>
                 <div>
                   <h4 data-i18n="career1Title">KIDS-TOKEI 공인 모델</h4>
                   <p data-i18n="career1Desc">일본 키즈토케이(キッズ時計) 정식 인증 쌍둥이 키즈 모델</p>
                 </div>
               </div>
               <div class="career-card">
-                <span class="career-icon">✦</span>
+                <span class="career-icon icon-pink">02</span>
                 <div>
                   <h4 data-i18n="career2Title">브랜드 &amp; 스튜디오 화보</h4>
                   <p data-i18n="career2Desc">캐주얼, 포멀, 스쿨룩 등 다양한 콘셉트의 자연스러운 표정 연기</p>
                 </div>
               </div>
               <div class="career-card">
-                <span class="career-icon">✦</span>
+                <span class="career-icon icon-gold">03</span>
                 <div>
                   <h4 data-i18n="career3Title">한국무용 &amp; 무대 퍼포먼스</h4>
                   <p data-i18n="career3Desc">거리 퍼레이드 및 공연 무대 경험을 통한 뛰어난 표현력과 집중력</p>
@@ -393,11 +515,56 @@
             </div>
           </div>
         </div>
+
+        <!-- 가로 스와이프 룩북 카드 릴 (모바일에서 손가락으로 슥슥 넘기는 매거진 룩북) -->
+        <div class="lookbook-reel-wrap reveal">
+          <div class="lookbook-head">
+            <div>
+              <span class="lookbook-kicker">TWIN LOOKBOOK REEL</span>
+              <h3 class="lookbook-title" data-i18n="lookbookTitle">쌍둥이 시그니처 컷</h3>
+            </div>
+            <span class="swipe-hint-pill" data-i18n="swipeHint">← 옆으로 넘겨보세요 →</span>
+          </div>
+
+          <div class="lookbook-track" id="lookbookTrack">
+            <button type="button" class="lookbook-slide js-lightbox-trigger" data-src="images/duo-teddy-1.jpg" data-caption="Twin Studio Editorial — Teddy Bear Look 01">
+              <img src="images/duo-teddy-1.jpg" alt="테디베어 화보 1" loading="lazy" decoding="async" />
+              <div class="lookbook-meta">
+                <span class="lookbook-tag">01 / STUDIO</span>
+                <strong>Teddy Bear Duo</strong>
+              </div>
+            </button>
+
+            <button type="button" class="lookbook-slide js-lightbox-trigger" data-src="images/duo-unicorn-sit.jpg" data-caption="Twin Studio Editorial — Unicorn Close-up">
+              <img src="images/duo-unicorn-sit.jpg" alt="유니콘 클로즈업 화보" loading="lazy" decoding="async" />
+              <div class="lookbook-meta">
+                <span class="lookbook-tag">02 / STUDIO</span>
+                <strong>Unicorn Close-up</strong>
+              </div>
+            </button>
+
+            <button type="button" class="lookbook-slide js-lightbox-trigger" data-src="images/duo-unicorn-stand.jpg" data-caption="Twin Studio Editorial — Full Body Styling">
+              <img src="images/duo-unicorn-stand.jpg" alt="유니콘 전신 화보" loading="lazy" decoding="async" />
+              <div class="lookbook-meta">
+                <span class="lookbook-tag">03 / STYLING</span>
+                <strong>School Twin Look</strong>
+              </div>
+            </button>
+
+            <button type="button" class="lookbook-slide js-lightbox-trigger" data-src="images/duo-teddy-2.jpg" data-caption="Twin Studio Editorial — Teddy Bear Look 02">
+              <img src="images/duo-teddy-2.jpg" alt="테디베어 화보 2" loading="lazy" decoding="async" />
+              <div class="lookbook-meta">
+                <span class="lookbook-tag">04 / SMILE</span>
+                <strong>Radiant Twins</strong>
+              </div>
+            </button>
+          </div>
+        </div>
       </div>
     </section>
 
     <!-- =====================================================
-         GALLERY: 필터링 가능한 포트폴리오 갤러리 + 라이트박스
+         GALLERY: 벤토 에디토리얼 갤러리 + 카테고리 필터 + 라이트박스
     ====================================================== -->
     <section class="section gallery-section" id="gallery">
       <div class="container">
@@ -417,32 +584,12 @@
         </div>
 
         <div class="gallery-grid" id="galleryGrid">
-          <figure class="gallery-item reveal" data-category="studio">
+          <figure class="gallery-item is-featured-wide reveal" data-category="studio">
             <button type="button" class="gallery-card js-lightbox-trigger" data-src="images/duo-teddy-1.jpg" data-caption="Twin Studio Editorial — Teddy Bear Look 01">
               <img src="images/duo-teddy-1.jpg" alt="이현아 이현주 스튜디오 테디베어 화보 1" loading="lazy" decoding="async" />
               <figcaption class="gallery-overlay">
                 <span class="gallery-cat">STUDIO DUO</span>
                 <span class="gallery-cap">Teddy Bear Editorial</span>
-              </figcaption>
-            </button>
-          </figure>
-
-          <figure class="gallery-item reveal" data-category="studio">
-            <button type="button" class="gallery-card js-lightbox-trigger" data-src="images/duo-unicorn-sit.jpg" data-caption="Twin Studio Editorial — Unicorn Close-up">
-              <img src="images/duo-unicorn-sit.jpg" alt="이현아 이현주 스튜디오 유니콘 화보" loading="lazy" decoding="async" />
-              <figcaption class="gallery-overlay">
-                <span class="gallery-cat">STUDIO DUO</span>
-                <span class="gallery-cap">Unicorn Portrait</span>
-              </figcaption>
-            </button>
-          </figure>
-
-          <figure class="gallery-item reveal" data-category="studio">
-            <button type="button" class="gallery-card js-lightbox-trigger" data-src="images/duo-unicorn-stand.jpg" data-caption="Twin Studio Editorial — Full Body Styling">
-              <img src="images/duo-unicorn-stand.jpg" alt="이현아 이현주 스튜디오 전신 화보" loading="lazy" decoding="async" />
-              <figcaption class="gallery-overlay">
-                <span class="gallery-cat">STUDIO DUO</span>
-                <span class="gallery-cap">Full-Body Styling</span>
               </figcaption>
             </button>
           </figure>
@@ -463,6 +610,26 @@
               <figcaption class="gallery-overlay">
                 <span class="gallery-cat">HYUNJU SOLO</span>
                 <span class="gallery-cap">Casual Street Look</span>
+              </figcaption>
+            </button>
+          </figure>
+
+          <figure class="gallery-item reveal" data-category="studio">
+            <button type="button" class="gallery-card js-lightbox-trigger" data-src="images/duo-unicorn-sit.jpg" data-caption="Twin Studio Editorial — Unicorn Close-up">
+              <img src="images/duo-unicorn-sit.jpg" alt="이현아 이현주 스튜디오 유니콘 화보" loading="lazy" decoding="async" />
+              <figcaption class="gallery-overlay">
+                <span class="gallery-cat">STUDIO DUO</span>
+                <span class="gallery-cap">Unicorn Portrait</span>
+              </figcaption>
+            </button>
+          </figure>
+
+          <figure class="gallery-item reveal" data-category="studio">
+            <button type="button" class="gallery-card js-lightbox-trigger" data-src="images/duo-unicorn-stand.jpg" data-caption="Twin Studio Editorial — Full Body Styling">
+              <img src="images/duo-unicorn-stand.jpg" alt="이현아 이현주 스튜디오 전신 화보" loading="lazy" decoding="async" />
+              <figcaption class="gallery-overlay">
+                <span class="gallery-cat">STUDIO DUO</span>
+                <span class="gallery-cap">Full-Body Styling</span>
               </figcaption>
             </button>
           </figure>
@@ -507,7 +674,7 @@
             </button>
           </figure>
 
-          <figure class="gallery-item reveal" data-category="stage">
+          <figure class="gallery-item is-featured-wide reveal" data-category="stage">
             <button type="button" class="gallery-card js-lightbox-trigger" data-src="images/dance-hanbok.jpg" data-caption="Korean Traditional Dance Street Parade">
               <img src="images/dance-hanbok.jpg" alt="한복 한국무용 거리 퍼레이드 공연" loading="lazy" decoding="async" />
               <figcaption class="gallery-overlay">
@@ -587,6 +754,80 @@
   </footer>
 
   <!-- =====================================================
+       모바일 전용 플로팅 다이나믹 앱 독 네비게이션
+  ====================================================== -->
+  <nav class="mobile-dock" id="mobileDock" aria-label="모바일 빠른 이동">
+    <a href="#models" class="dock-link is-active" data-section="models">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+        <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+        <circle cx="12" cy="7" r="4" />
+      </svg>
+      <span data-i18n="dockModels">프로필</span>
+    </a>
+    <button type="button" class="dock-link js-open-story" data-story-index="0">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+        <polygon points="6 3 20 12 6 21 6 3" />
+      </svg>
+      <span data-i18n="dockReel">릴스</span>
+    </button>
+    <a href="#featured" class="dock-link" data-section="featured">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+        <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
+      </svg>
+      <span data-i18n="dockFeatured">활동</span>
+    </a>
+    <a href="#gallery" class="dock-link" data-section="gallery">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+        <rect x="3" y="3" width="7" height="7" rx="1.5" />
+        <rect x="14" y="3" width="7" height="7" rx="1.5" />
+        <rect x="3" y="14" width="7" height="7" rx="1.5" />
+        <rect x="14" y="14" width="7" height="7" rx="1.5" />
+      </svg>
+      <span data-i18n="dockGallery">갤러리</span>
+    </a>
+    <a href="#contact" class="dock-link" data-section="contact">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+        <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
+        <polyline points="22,6 12,13 2,6" />
+      </svg>
+      <span data-i18n="dockContact">문의</span>
+    </a>
+  </nav>
+
+  <!-- =====================================================
+       FULLSCREEN STORY REEL PLAYER (인스타그램 스토리 스타일)
+  ====================================================== -->
+  <div class="story-modal" id="storyModal" role="dialog" aria-modal="true" aria-hidden="true" aria-label="스토리 릴스 뷰어">
+    <div class="story-backdrop" data-story-close="true"></div>
+    <div class="story-shell" id="storyShell">
+      <div class="story-progress-bars" id="storyProgressBars"></div>
+      <div class="story-topbar">
+        <div class="story-author">
+          <span class="story-author-dot"></span>
+          <div>
+            <strong id="storyTitle">HYUNAH &amp; HYUNJU</strong>
+            <span id="storySub">KIDS-TOKEI PORTFOLIO</span>
+          </div>
+        </div>
+        <button type="button" class="story-close-btn" id="storyCloseBtn" aria-label="스토리 닫기">&times;</button>
+      </div>
+
+      <div class="story-media-stage">
+        <img src="" alt="" id="storyImg" class="story-img" />
+        <div class="story-tap-zones">
+          <button type="button" class="story-tap-prev" id="storyPrevZone" aria-label="이전 스토리"></button>
+          <button type="button" class="story-tap-next" id="storyNextZone" aria-label="다음 스토리"></button>
+        </div>
+      </div>
+
+      <div class="story-caption-bar">
+        <span class="story-pill-tag" id="storyTag">FEATURED</span>
+        <p id="storyCaption"></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================
        LIGHTBOX MODAL (이미지 & 컴카드 고화질 뷰어)
   ====================================================== -->
   <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-hidden="true" aria-label="이미지 상세 보기">
@@ -603,6 +844,6 @@
   <!-- 토스트 알림 -->
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script src="script.js?v=3"></script>
+  <script src="script.js?v=4"></script>
 </body>
 </html>
