@@ -1056,14 +1056,21 @@ button {
   display: block;
 }
 
-.story-ring img {
+.story-avatar {
+  display: block;
   width: 100%;
   height: 100%;
   border-radius: 50%;
-  object-fit: cover;
-  object-position: center 18%;
+  overflow: hidden;
   border: 2.5px solid #faf9f7;
   background: #eeeeee;
+}
+
+.story-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 18%;
 }
 
 .ring-gold {
@@ -1961,6 +1968,16 @@ button {
   height: 100%;
   overflow: hidden;
   background: #12141b;
+}
+
+.story-media-stage::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 120px;
+  z-index: 3;
+  pointer-events: none;
+  background: linear-gradient(to bottom, rgba(10, 11, 16, 0.72) 0%, rgba(10, 11, 16, 0.25) 55%, rgba(10, 11, 16, 0) 100%);
 }
 
 .story-img {
