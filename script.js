@@ -992,14 +992,15 @@
   }
 
   /* ------------------------------------------------------------------------
-     9. 호버에도 절대 멈추지 않는 정밀 60/120fps 에디토리얼 마키 (rAF + 캐시 폭)
+     9. 호버에도 절대 멈추지 않는 정밀 60/120fps 에디토리얼 마키
+        (화면 밖에 있을 때는 자동 휴면해 상단 히어로 GPU 100% 확보!)
   ------------------------------------------------------------------------- */
+  const marqueeWrap = document.querySelector(".editorial-marquee");
   const marqueeTrack = document.querySelector(".marquee-track");
   const marqueeGroup = marqueeTrack ? marqueeTrack.querySelector(".marquee-group") : null;
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  if (marqueeTrack && marqueeGroup && !reducedMotion) {
-    // 대형 4K 모니터에서도 빈 여백이 생기지 않도록 그룹 복사본을 넉넉히 확보
+  if (marqueeWrap && marqueeTrack && marqueeGroup && !reducedMotion) {
     while (marqueeTrack.children.length < 4) {
       marqueeTrack.appendChild(marqueeGroup.cloneNode(true));
     }
@@ -1007,6 +1008,7 @@
     let groupWidth = marqueeGroup.offsetWidth || 1000;
     let offset = 0;
     let lastTime = 0;
+    let marqueeInView = true;
     const SPEED_PX_PER_SEC = 58;
 
     const measureMarquee = () => {
@@ -1017,10 +1019,24 @@
     if ("ResizeObserver" in window) {
       new ResizeObserver(measureMarquee).observe(marqueeGroup);
     }
+    if ("IntersectionObserver" in window) {
+      new IntersectionObserver(
+        (entries) => {
+          marqueeInView = entries[0].isIntersecting;
+          if (marqueeInView) lastTime = 0;
+        },
+        { rootMargin: "120px 0px" }
+      ).observe(marqueeWrap);
+    }
     window.addEventListener("load", measureMarquee, { once: true });
 
     const tickMarquee = (now) => {
-      if (lastTime && !document.hidden && !document.body.classList.contains("is-modal-open")) {
+      if (
+        lastTime &&
+        marqueeInView &&
+        !document.hidden &&
+        !document.body.classList.contains("is-modal-open")
+      ) {
         const dt = Math.min((now - lastTime) / 1000, 0.05);
         offset = (offset + SPEED_PX_PER_SEC * dt) % groupWidth;
         marqueeTrack.style.transform = `translate3d(${-offset.toFixed(2)}px, 0, 0)`;
